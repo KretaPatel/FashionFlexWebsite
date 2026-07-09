@@ -1,0 +1,709 @@
+{% extends "adminbase.html" %}
+{% load static %}
+
+{% block title %}Home | Our Best Products{% endblock %}
+
+{% block body %}
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sidebar-w:240px;--bg:#0f0f13;--surface:#18181f;--surface2:#1e1e27;--surface3:#242430;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --accent:#7c6af7;--accent-soft:rgba(124,106,247,0.15);
+  --text:#f0eff8;--muted:#8884a0;--muted2:#5f5c75;
+  --success:#22c988;--warning:#f5a623;--danger:#f25c5c;--info:#4badf7;
+  --radius:12px;--radius-sm:8px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── TOPBAR ── */
+.topbar{height:64px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 32px;gap:16px;position:sticky;top:0;z-index:50}
+.topbar-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;flex:1;letter-spacing:-0.3px}
+.topbar-title span{color:var(--muted);font-weight:700;font-size:14px;margin-left:10px}
+
+/* ── LAYOUT ── */
+
+
+/* ── TOOLBAR ── */
+.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.toolbar-left{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 14px;min-width:240px}
+.search-box input{background:none;border:none;outline:none;color:var(--text);font-size:13px;width:100%;font-family:'DM Sans',sans-serif}
+.search-box input::placeholder{color:var(--muted)}
+select.filter-sel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 14px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;cursor:pointer;transition:border-color .15s}
+select.filter-sel:focus{border-color:var(--accent)}
+
+/* ── BUTTONS ── */
+.btn{padding:9px 18px;border-radius:var(--radius-sm);font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all .15s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#6a58e8;border-color:#6a58e8;color:#fff}
+.btn-sm{padding:5px 11px;font-size:11px;border-radius:6px}
+.btn-danger{color:var(--danger);border-color:rgba(242,92,92,.3)}
+.btn-danger:hover{background:rgba(242,92,92,.1);border-color:var(--danger)}
+.btn-edit{color:var(--info);border-color:rgba(75,173,247,.3)}
+.btn-edit:hover{background:rgba(75,173,247,.1);border-color:var(--info)}
+
+/* ── STATS ROW ── */
+.stats-row{display:flex;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.stat-pill{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 20px;display:flex;align-items:center;gap:12px;min-width:140px}
+.stat-pill-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.stat-pill-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;line-height:1}
+.stat-pill-label{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ── TABLE ── */
+.table-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.table-card table{width:100%;border-collapse:collapse}
+.table-card th{text-align:left;font-size:10px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;padding:11px 16px;border-bottom:1px solid var(--border);background:var(--surface2);white-space:nowrap}
+.table-card td{padding:12px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle}
+.table-card tr:last-child td{border-bottom:none}
+.table-card tr:hover td{background:rgba(255,255,255,0.015)}
+
+/* ── IMAGES STRIP ── */
+.img-strip{display:flex;gap:4px;align-items:center}
+.img-thumb{width:32px;height:32px;border-radius:6px;object-fit:cover;border:1px solid var(--border);background:var(--surface2);flex-shrink:0;cursor:pointer;transition:transform .15s}
+.img-thumb:hover{transform:scale(1.15);z-index:2;position:relative}
+.img-placeholder{width:32px;height:32px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+
+/* ── CHIPS ── */
+.chip{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.chip-purple{background:var(--accent-soft);color:var(--accent)}
+.chip-success{background:rgba(34,201,136,.15);color:var(--success)}
+.chip-warning{background:rgba(245,166,35,.15);color:var(--warning)}
+.chip-danger{background:rgba(242,92,92,.15);color:var(--danger)}
+.chip-muted{background:rgba(255,255,255,.06);color:var(--muted)}
+
+/* ── PRODUCT NAME CELL ── */
+.pname-cell{display:flex;flex-direction:column;gap:2px}
+.pname-cell strong{font-size:13px;font-weight:500}
+.pname-cell span{font-size:11px;color:var(--muted)}
+
+/* ── LOADING / EMPTY ── */
+.state-box{padding:48px;text-align:center;color:var(--muted);font-size:14px}
+.state-box .icon{font-size:36px;margin-bottom:12px;opacity:.4}
+.loading-row td{padding:32px;text-align:center;color:var(--muted)}
+.spinner{width:24px;height:24px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── PAGINATION ── */
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--border)}
+.pagination-info{font-size:12px;color:var(--muted)}
+.pagination-btns{display:flex;gap:6px}
+.pg-btn{width:32px;height:32px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.pg-btn:hover,.pg-btn.active{border-color:var(--accent);color:var(--accent)}
+.pg-btn:disabled{opacity:.3;cursor:not-allowed}
+
+/* ── MODAL BACKDROP ── */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-backdrop.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:16px;width:640px;max-width:95vw;max-height:90vh;overflow-y:auto;transform:translateY(20px);transition:transform .2s}
+.modal-backdrop.open .modal{transform:translateY(0)}
+.modal-head{padding:22px 24px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surface);z-index:1}
+.modal-head h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.modal-close{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .15s}
+.modal-close:hover{color:var(--text);border-color:var(--border2)}
+.modal-body{padding:22px 24px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+
+/* ── FORM ── */
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fg label{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.fg input,.fg select,.fg textarea{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 13px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .15s;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent)}
+.fg textarea{resize:vertical;min-height:70px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form-hint{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* ── IMAGE PREVIEW ── */
+.img-preview-modal{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.img-preview-thumb{width:80px;height:80px;border-radius:8px;object-fit:cover;border:1px solid var(--border)}
+
+/* ── IMAGE LIGHTBOX ── */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.lightbox.open{opacity:1;pointer-events:all}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:10px;object-fit:contain}
+.lightbox-close{position:absolute;top:20px;right:24px;color:#fff;font-size:28px;cursor:pointer;opacity:.7}
+.lightbox-close:hover{opacity:1}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:12px 18px;font-size:13px;z-index:400;transform:translateY(20px);opacity:0;transition:all .25s;display:flex;align-items:center;gap:10px;max-width:320px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-left:3px solid var(--success)}
+.toast.error{border-left:3px solid var(--danger)}
+
+@media(max-width:900px){.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-title">Products <span id="total-label"></span></div>
+  <button class="btn btn-primary" onclick="openAddModal()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Add Product
+  </button>
+</header>
+
+<!-- PAGE -->
+<div class="page-wrap">
+
+  <!-- STATS -->
+  <div class="stats-row" id="stats-row">
+    <div class="stat-pill"><div class="stat-pill-icon" style="background:var(--accent-soft);color:var(--accent)">📦</div><div><div class="stat-pill-val" id="s-total">—</div><div class="stat-pill-label">Total Products</div></div></div>
+    <div class="stat-pill"><div class="stat-pill-icon" style="background:rgba(34,201,136,.15);color:var(--success)">✅</div><div><div class="stat-pill-val" id="s-instock">—</div><div class="stat-pill-label">In Stock</div></div></div>
+    <div class="stat-pill"><div class="stat-pill-icon" style="background:rgba(245,166,35,.15);color:var(--warning)">⚠️</div><div><div class="stat-pill-val" id="s-low">—</div><div class="stat-pill-label">Low Stock (≤5)</div></div></div>
+    <div class="stat-pill"><div class="stat-pill-icon" style="background:rgba(242,92,92,.15);color:var(--danger)">🚫</div><div><div class="stat-pill-val" id="s-out">—</div><div class="stat-pill-label">Out of Stock</div></div></div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      {% comment %} <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8884a0" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="Search by name, type…" oninput="filterTable()">
+      </div> {% endcomment %}
+      <select class="filter-sel" id="cat-filter" onchange="loadProducts()">
+        <option value="">All Categories</option>
+      </select>
+      <select class="filter-sel" id="stock-filter" onchange="filterTable()">
+        <option value="">All Stock</option>
+        <option value="instock">In Stock</option>
+        <option value="low">Low Stock</option>
+        <option value="out">Out of Stock</option>
+      </select>
+    </div>
+    <div style="font-size:12px;color:var(--muted)" id="filter-count"></div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:36px">#</th>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Type</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Size</th>
+          <th>Color</th>
+          <th>Gender</th>
+          <th>Images</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="product-tbody">
+        <tr class="loading-row"><td colspan="10"><div class="spinner"></div><div>Loading products…</div></td></tr>
+      </tbody>
+    </table>
+    <div class="pagination" id="pagination" style="display:none">
+      <div class="pagination-info" id="pg-info"></div>
+      <div class="pagination-btns" id="pg-btns"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ADD / EDIT MODAL ── -->
+<div class="modal-backdrop" id="product-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modal-title">Add Product</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="f-pid">
+      <div class="form-grid">
+        <div class="fg">
+          <label>Product Name *</label>
+          <input type="text" id="f-pname" placeholder="e.g. Classic White Tee">
+        </div>
+        <div class="fg">
+          <label>Category *</label>
+          <select id="f-cid"></select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Description *</label>
+        <textarea id="f-desc" placeholder="Short product description…"></textarea>
+      </div>
+      <div class="form-grid">
+        <div class="fg">
+          <label>Type *</label>
+          <input type="text" id="f-type" placeholder="e.g. Casual, Sports, Formal">
+        </div>
+        <div class="fg">
+          <label>Price (₹) *</label>
+          <input type="number" id="f-price" placeholder="e.g. 999" min="0">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="fg">
+          <label>Quantity *</label>
+          <input type="number" id="f-qty" placeholder="e.g. 50" min="0">
+        </div>
+        <div class="fg">
+         
+        <label>Sizes</label>
+        <input type="text" id="f-sizes" placeholder="e.g. S, M, L">
+        <div class="form-hint">Enter comma separated values</div>
+        </div>
+
+      <div class="fg">
+        <label>Colors</label>
+        <input type="text" id="f-colors" placeholder="e.g. Red, Blue, Black">
+        <div class="form-hint">Enter comma separated values</div>
+      </div>
+        
+
+      </div>
+      <div class="fg">
+        <label>Gender</label>
+        <select id="f-gender">
+          <option value="">— Not specified —</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="unisex">Unisex</option>
+        </select>
+      </div>
+      <div class="form-grid">
+        <div class="fg">
+          <label>Image 1 *</label>
+          <input type="file" id="f-img1" accept="image/*" onchange="previewImg(this,'prev1')">
+          <div class="img-preview-modal" id="prev1"></div>
+        </div>
+        <div class="fg">
+          <label>Image 2</label>
+          <input type="file" id="f-img2" accept="image/*" onchange="previewImg(this,'prev2')">
+          <div class="img-preview-modal" id="prev2"></div>
+        </div>
+      </div>
+      <div class="fg" style="max-width:50%">
+        <label>Image 3</label>
+        <input type="file" id="f-img3" accept="image/*" onchange="previewImg(this,'prev3')">
+        <div class="img-preview-modal" id="prev3"></div>
+      </div>
+      <div class="form-hint">* Required fields. Images should be JPG/PNG under 2MB each.</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="modal-save-btn" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DELETE CONFIRM MODAL ── -->
+<div class="modal-backdrop" id="delete-modal">
+  <div class="modal" style="width:420px">
+    <div class="modal-head">
+      <h3>Delete Product</h3>
+      <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:14px;line-height:1.6;color:var(--muted)">Are you sure you want to delete <strong id="delete-pname" style="color:var(--text)"></strong>? This action cannot be undone.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeDeleteModal()">Cancel</button>
+      <button class="btn btn-danger" id="confirm-delete-btn" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">✕</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const token = localStorage.getItem("admin_access_token");
+const PAGE_SIZE = 15;
+
+let allProducts = [];
+let filteredProducts = [];
+let currentPage = 1;
+let deletePid = null;
+let editMode = false;
+let categories = [];
+
+// ── INIT ──
+(async function init() {
+  await loadCategories();
+  await loadProducts();
+})();
+
+// ── CATEGORIES ──
+async function loadCategories() {
+  try {
+    const res = await fetch('category_api');
+    categories = await res.json();
+    // populate filter selects
+    const sel = document.getElementById('cat-filter');
+    const fSel = document.getElementById('f-cid');
+    categories.forEach(c => {
+      sel.innerHTML += `<option value="${c.cid}">${c.cname}</option>`;
+      fSel.innerHTML += `<option value="${c.cid}">${c.cname}</option>`;
+    });
+  } catch(e) { showToast('Could not load categories', 'error'); }
+}
+
+function getCatName(cid) {
+  const c = categories.find(x => x.cid == cid);
+  return c ? c.cname : cid;
+}
+
+// ── PRODUCTS ──
+async function loadProducts() {
+  const catId = document.getElementById('cat-filter').value;
+  const url = catId ? `/adminproduct_api/?category_id=${catId}` : '/adminproduct_api/';
+  showTableLoading();
+  try {
+    const res = await fetch(url, {
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    allProducts = await res.json();
+    updateStats(allProducts);
+    document.getElementById('total-label').textContent = `(${allProducts.length})`;
+    filterTable();
+  } catch(e) {
+    document.getElementById('product-tbody').innerHTML = `<tr><td colspan="10" style="padding:32px;text-align:center;color:var(--danger)">Failed to load: ${e.message}</td></tr>`;
+  }
+}
+
+function updateStats(products) {
+  document.getElementById('s-total').textContent = products.length;
+  document.getElementById('s-instock').textContent = products.filter(p => p.quantity > 5).length;
+  document.getElementById('s-low').textContent = products.filter(p => p.quantity > 0 && p.quantity <= 5).length;
+  document.getElementById('s-out').textContent = products.filter(p => p.quantity === 0).length;
+}
+
+function filterTable() {
+  //const q = document.getElementById('search-input').value.toLowerCase();
+  const stock = document.getElementById('stock-filter').value;
+
+  filteredProducts = allProducts.filter(p => {
+    //const matchQ = !q || p.pname.toLowerCase().includes(q) || (p.type||'').toLowerCase().includes(q) || (p.description||'').toLowerCase().includes(q);
+    const matchStock = !stock ||
+      (stock === 'instock' && p.quantity > 5) ||
+      (stock === 'low' && p.quantity > 0 && p.quantity <= 5) ||
+      (stock === 'out' && p.quantity === 0);
+    return  matchStock;
+  });
+
+  document.getElementById('filter-count').textContent = filteredProducts.length !== allProducts.length ? `Showing ${filteredProducts.length} of ${allProducts.length}` : '';
+  currentPage = 1;
+  renderTable();
+}
+
+function renderTable() {
+  const tbody = document.getElementById('product-tbody');
+  const total = filteredProducts.length;
+  const totalPages = Math.ceil(total / PAGE_SIZE);
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const slice = filteredProducts.slice(start, start + PAGE_SIZE);
+
+  if (!total) {
+    tbody.innerHTML = `<tr><td colspan="10"><div class="state-box"><div class="icon">🔍</div>No products found.</div></td></tr>`;
+    document.getElementById('pagination').style.display = 'none';
+    return;
+  }
+
+  tbody.innerHTML = slice.map((p, i) => {
+    const stockChip = p.quantity === 0
+      ? `<span class="chip chip-danger">Out of Stock</span>`
+      : p.quantity <= 5
+        ? `<span class="chip chip-warning">${p.quantity} left</span>`
+        : `<span class="chip chip-success">${p.quantity}</span>`;
+
+    const imgs = [p.pimage1, p.pimage2, p.pimage3].filter(Boolean);
+    const imgHtml = imgs.length
+      ? imgs.map(img => `<img class="img-thumb" src="${img}" alt="" loading="lazy" onclick="openLightbox('${img}')">`)
+             .join('')
+      : `<span class="img-placeholder">—</span>`;
+
+    return `
+    <tr>
+      <td style="color:var(--muted);font-size:11px">${start + i + 1}</td>
+      <td>
+        <div class="pname-cell">
+          <strong>${escHtml(p.pname)}</strong>
+          <span>${escHtml(p.description || '').slice(0, 45)}${(p.description||'').length > 45 ? '…' : ''}</span>
+        </div>
+      </td>
+      <td><span class="chip chip-purple">${escHtml(getCatName(p.cid))}</span></td>
+      <td style="color:var(--muted)">${escHtml(p.type||'—')}</td>
+      <td><strong>₹${p.price.toLocaleString()}</strong></td>
+      <td>${stockChip}</td>
+      <td>
+        ${p.sizes && p.sizes.length 
+          ? p.sizes.map(s => `<span class="chip chip-muted">${escHtml(s)}</span>`).join(' ') 
+          : '<span style="color:var(--muted2)">—</span>'}
+      </td>
+      <td>
+          ${p.colors && p.colors.length 
+            ? p.colors.map(c => `<span class="chip chip-purple">${escHtml(c)}</span>`).join(' ') 
+            : '<span style="color:var(--muted2)">—</span>'}
+      </td>
+      <td>${p.gender ? escHtml(p.gender) : '<span style="color:var(--muted2)">—</span>'}</td>
+      <td><div class="img-strip">${imgHtml}</div></td>
+     
+      <td>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-edit" data-pid="${p.pid}">✏ Edit</button>
+          <button class="btn btn-sm btn-danger" data-pid="${p.pid}" data-pname="${p.pname.replace(/"/g, '&quot;')}">🗑 Del</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  // pagination
+  const pgEl = document.getElementById('pagination');
+  if (totalPages <= 1) { pgEl.style.display = 'none'; return; }
+  pgEl.style.display = 'flex';
+  document.getElementById('pg-info').textContent = `Showing ${start+1}–${Math.min(start+PAGE_SIZE, total)} of ${total}`;
+
+  let btns = `<button class="pg-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+  for (let p = 1; p <= totalPages; p++) {
+    if (totalPages > 7 && Math.abs(p - currentPage) > 2 && p !== 1 && p !== totalPages) {
+      if (p === 2 || p === totalPages - 1) btns += `<span style="padding:0 4px;color:var(--muted)">…</span>`;
+      continue;
+    }
+    btns += `<button class="pg-btn ${p===currentPage?'active':''}" onclick="goPage(${p})">${p}</button>`;
+  }
+  btns += `<button class="pg-btn" onclick="goPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>›</button>`;
+  document.getElementById('pg-btns').innerHTML = btns;
+}
+
+
+document.getElementById('product-tbody').addEventListener('click', function(e) {
+  const editBtn = e.target.closest('.btn-edit');
+  const delBtn  = e.target.closest('.btn-danger');
+
+  if (editBtn) {
+    const pid = editBtn.dataset.pid;
+    const product = allProducts.find(p => String(p.pid) === String(pid));
+    if (product) openEditModal(product);
+  }
+
+  if (delBtn) {
+    const pid    = delBtn.dataset.pid;
+    const pname  = delBtn.dataset.pname;
+    openDeleteModal(pid, pname);
+  }
+});
+
+
+function goPage(p) { currentPage = p; renderTable(); window.scrollTo(0,0); }
+function showTableLoading() {
+  document.getElementById('product-tbody').innerHTML = `<tr class="loading-row"><td colspan="10"><div class="spinner"></div><div>Loading products…</div></td></tr>`;
+}
+
+
+function openAddModal() {
+  editMode = false;
+  document.getElementById('modal-title').textContent = 'Add Product';
+  document.getElementById('modal-save-btn').textContent = 'Add Product';
+  clearForm();
+  document.getElementById('product-modal').classList.add('open');
+}
+
+
+function openEditModal(p) {
+  editMode = true;
+  document.getElementById('modal-title').textContent = 'Edit Product';
+  document.getElementById('modal-save-btn').textContent = 'Save Changes';
+  clearForm();
+  document.getElementById('f-pid').value = p.pid;
+  document.getElementById('f-pname').value = p.pname;
+  document.getElementById('f-cid').value = p.cid;
+  document.getElementById('f-desc').value = p.description;
+  document.getElementById('f-type').value = p.type;
+  document.getElementById('f-price').value = p.price;
+  document.getElementById('f-qty').value = p.quantity;
+  document.getElementById('f-sizes').value = (p.sizes || []).join(', ');
+  document.getElementById('f-colors').value = (p.colors || []).join(', ');
+  document.getElementById('f-gender').value = p.gender || '';
+
+
+  [['pimage1','prev1'],['pimage2','prev2'],['pimage3','prev3']].forEach(([key,prevId]) => {
+    if (p[key]) {
+      document.getElementById(prevId).innerHTML = `<img class="img-preview-thumb" src="${p[key]}" alt="">`;
+    }
+  });
+
+  document.getElementById('product-modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('product-modal').classList.remove('open'); }
+
+function clearForm() {
+  ['f-pid','f-pname','f-desc','f-type','f-price','f-qty','f-sizes','f-colors'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+
+  document.getElementById('f-gender').value = '';
+  document.getElementById('f-cid').selectedIndex = 0;
+
+  ['f-img1','f-img2','f-img3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+
+  ['prev1','prev2','prev3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '';
+  });
+}
+
+function previewImg(input, previewId) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById(previewId).innerHTML = `<img class="img-preview-thumb" src="${e.target.result}" alt="">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function saveProduct() {
+  const pid   = document.getElementById('f-pid').value;
+  const pname = document.getElementById('f-pname').value.trim();
+  const cid   = document.getElementById('f-cid').value;
+  const desc  = document.getElementById('f-desc').value.trim();
+  const type  = document.getElementById('f-type').value.trim();
+  const price = document.getElementById('f-price').value;
+  const qty   = document.getElementById('f-qty').value;
+  const img1  = document.getElementById('f-img1').files[0];
+  const img2 = document.getElementById('f-img2').files[0];
+  const img3 = document.getElementById('f-img3').files[0];
+
+  // ── Required fields ──
+  if (!pname)        { showToast('Product name is required.', 'error'); return; }
+  if (!cid)          { showToast('Please select a category.', 'error'); return; }
+  if (!desc)         { showToast('Description is required.', 'error'); return; }
+  if (!type)         { showToast('Product type is required.', 'error'); return; }
+  if (price === '')  { showToast('Price is required.', 'error'); return; }
+  if (qty === '')    { showToast('Quantity is required.', 'error'); return; }
+
+  // ── Numeric validations ──
+  const priceNum = parseFloat(price);
+  const qtyNum   = parseInt(qty);
+
+  if (isNaN(priceNum) || priceNum < 0)  { showToast('Price must be 0 or greater.', 'error'); return; }
+  if (priceNum === 0)                    { showToast('Price cannot be zero.', 'error'); return; }
+  if (isNaN(qtyNum)  || qtyNum < 0)     { showToast('Quantity must be 0 or greater.', 'error'); return; }
+
+  // ── Length checks ──
+  if (pname.length < 3)   { showToast('Product name must be at least 3 characters.', 'error'); return; }
+  if (pname.length > 100) { showToast('Product name must be under 100 characters.', 'error'); return; }
+  if (desc.length < 10)   { showToast('Description must be at least 10 characters.', 'error'); return; }
+
+
+  // ── Image size check (2MB each) ──
+  
+  
+  if (!editMode && (!img1 || !img2 || !img3)) { showToast('All Three Images Are required...', 'error'); return; }
+ 
+
+  // ── Build FormData ──
+  const fd = new FormData();
+  fd.append('pname',       pname);
+  fd.append('cid',         cid);
+  fd.append('description', desc);
+  fd.append('type',        type);
+  fd.append('price',       priceNum);
+  fd.append('quantity',    qtyNum);
+  fd.append('sizes',       document.getElementById('f-sizes').value);
+  fd.append('colors',      document.getElementById('f-colors').value);
+  fd.append('gender',      document.getElementById('f-gender').value);
+  if (img1) fd.append('pimage1', img1);
+  if (img2) fd.append('pimage2', img2);
+  if (img3) fd.append('pimage3', img3);
+
+  const url    = editMode ? `/product_update/?updateId=${pid}` : `/product_update/`;
+  const method = editMode ? 'PATCH' : 'POST';
+
+  // ── Disable button while saving ──
+  const btn = document.getElementById('modal-save-btn');
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+
+  try {
+    const res = await fetch(url, {
+      method,
+      headers: { 'X-CSRFToken': getCookie('csrftoken'), 'Authorization': 'Bearer ' + token },
+      body: fd
+    });
+    if (!res.ok) { const err = await res.json(); throw new Error(JSON.stringify(err)); }
+    showToast(editMode ? 'Product updated!' : 'Product added!', 'success');
+    closeModal();
+    loadProducts();
+  } catch(e) {
+    showToast('Error: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+}
+// ── DELETE ──
+function openDeleteModal(pid, pname) {
+  deletePid = pid;
+  document.getElementById('delete-pname').textContent = pname;
+  document.getElementById('delete-modal').classList.add('open');
+}
+function closeDeleteModal() { document.getElementById('delete-modal').classList.remove('open'); deletePid = null; }
+
+async function confirmDelete() {
+  if (!deletePid) return;
+  try {
+    const res = await fetch(`/product_delete/?deletePid=${deletePid}`, { method: 'DELETE', headers: {'X-CSRFToken': getCookie('csrftoken'),"Authorization": "Bearer " + token} });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    showToast('Product deleted.', 'success');
+    closeDeleteModal();
+    loadProducts();
+  } catch(e) {
+    showToast('Delete failed: ' + e.message, 'error');
+  }
+}
+
+// ── LIGHTBOX ──
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+// ── TOAST ──
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ── UTILS ──
+function getCookie(name) {
+  const v = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
+  return v ? v[2] : '';
+}
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// close modals on backdrop click
+document.getElementById('product-modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+document.getElementById('delete-modal').addEventListener('click', function(e){ if(e.target===this) closeDeleteModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ closeModal(); closeDeleteModal(); closeLightbox(); }});
+</script>
+
+
+{% endblock %}

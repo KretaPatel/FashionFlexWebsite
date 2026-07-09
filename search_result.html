@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Search Results | The Collection{% endblock %}
+
+{% block body %}
+
+<style>
+:root {
+  --bg-main: #F8F6F3;
+  --bg-card: #FFFFFF;
+  --filter-bg: linear-gradient(135deg, #2C1810 0%, #4A2C1C 100%);
+  --filter-accent: #D4A574;
+  --text-main: #2C1810;
+  --text-light: #8B7355;
+  --accent-primary: #C17A4F;
+  --accent-secondary: #8B5E3C;
+  --border-light: #E8DCC8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  overflow-x: hidden;
+}
+
+.page-wrapper { position: relative; min-height: 100vh; }
+
+.page-wrapper::before {
+  content: '';
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(212,165,116,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(139,94,60,0.06) 0%, transparent 50%);
+  pointer-events: none; z-index: 0;
+}
+
+.content-wrapper { position: relative; z-index: 1; }
+
+/* ====== TITLES ====== */
+.section-title {
+  font-size: 64px; font-weight: 300; letter-spacing: 4px;
+  text-align: center; margin: 60px 0 14px; color: var(--text-main);
+  animation: fadeInDown 1s ease;
+}
+
+.section-subtitle {
+  text-align: center; font-size: 16px; color: var(--text-light);
+  letter-spacing: 2px; margin-bottom: 30px; font-weight: 300;
+  animation: fadeIn 1.2s ease 0.3s both;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ====== SEARCH BAR ====== */
+.search-bar-wrapper {
+  display: flex; justify-content: center; margin-bottom: 16px;
+  animation: fadeIn 1s ease 0.4s both;
+}
+
+.search-bar-wrapper input {
+  width: 560px; max-width: 100%; padding: 16px 26px;
+  border-radius: 40px; border: 1.5px solid var(--border-light);
+  background: #fff; font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 16px; letter-spacing: 1px; color: var(--text-main);
+  outline: none; transition: border-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 6px 20px rgba(44,24,16,0.06);
+}
+
+.search-bar-wrapper input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 6px 24px rgba(193,122,79,0.15);
+}
+
+.results-meta {
+  text-align: center; font-size: 13px; color: var(--text-light);
+  letter-spacing: 1.5px; margin-bottom: 36px; min-height: 20px;
+  animation: fadeIn 1s ease 0.5s both;
+}
+
+/* ====== PRODUCT GRID ====== */
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px; animation: fadeIn 1s ease 0.6s both;
+}
+
+/* ====== PRODUCT CARD ====== */
+.product-card {
+  background: var(--bg-card); border-radius: 20px; overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+  box-shadow: 0 10px 40px rgba(44,24,16,0.08);
+  position: relative; opacity: 0; transform: translateY(50px);
+  animation: cardReveal 0.8s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+}
+
+@keyframes cardReveal { to { opacity: 1; transform: translateY(0); } }
+
+.product-card:nth-child(1) { animation-delay: 0.1s; }
+.product-card:nth-child(2) { animation-delay: 0.2s; }
+.product-card:nth-child(3) { animation-delay: 0.3s; }
+.product-card:nth-child(4) { animation-delay: 0.4s; }
+.product-card:nth-child(5) { animation-delay: 0.5s; }
+.product-card:nth-child(6) { animation-delay: 0.6s; }
+
+.product-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 25px 60px rgba(44,24,16,0.18);
+}
+
+.product-image-container {
+  position: relative; overflow: hidden; height: 420px;
+  background: linear-gradient(135deg, #F5EFE7 0%, #E8DCC8 100%);
+}
+
+.product-img {
+  width: 100%; height: 100%; object-fit: cover; cursor: pointer;
+  transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94); will-change: transform;
+}
+
+.product-card:hover .product-img { transform: scale(1.08); }
+
+.product-overlay {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(44,24,16,0.6) 100%);
+  opacity: 0; transition: opacity 0.5s ease;
+  display: flex; align-items: flex-end; padding: 30px;
+}
+
+.product-card:hover .product-overlay { opacity: 1; }
+
+.quick-view-btn {
+  background: rgba(255,255,255,0.95); border: none;
+  color: var(--text-main); padding: 12px 28px; border-radius: 25px;
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.3s ease; font-weight: 500;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.quick-view-btn:hover {
+  background: #FFFFFF; transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.wishlist-btn {
+  position: absolute; top: 20px; right: 20px;
+  background: rgba(255,255,255,0.95); border: none;
+  width: 45px; height: 45px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);
+  opacity: 0; transform: scale(0) rotate(-180deg); z-index: 10;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.product-card:hover .wishlist-btn { opacity: 1; transform: scale(1) rotate(0deg); }
+
+.wishlist-btn:hover { background: #FF6B6B; transform: scale(1.15) rotate(10deg); }
+
+.wishlist-btn svg {
+  width: 20px; height: 20px; fill: none;
+  stroke: #FF6B6B; stroke-width: 2; transition: all 0.3s ease;
+}
+
+.wishlist-btn:hover svg { fill: #FFFFFF; stroke: #FFFFFF; }
+
+/* ====== PRODUCT INFO ====== */
+.product-info { padding: 22px 24px 24px; }
+
+.product-category {
+  font-size: 11px; color: var(--text-light);
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 7px;
+}
+
+.product-title {
+  font-size: 18px; font-weight: 500; color: var(--text-main);
+  letter-spacing: 0.5px; margin-bottom: 16px; line-height: 1.4;
+}
+
+.product-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 18px; border-top: 1px solid var(--border-light);
+}
+
+.price-tag {
+  font-size: 24px; font-weight: 600;
+  color: var(--accent-primary); letter-spacing: 0.5px;
+}
+
+
+
+/* ====== LOADING ====== */
+.loading-skeleton {
+  background: linear-gradient(90deg, #F0E6D8 25%, #E8DCC8 50%, #F0E6D8 75%);
+  background-size: 200% 100%; animation: shimmer 2s infinite;
+  border-radius: 20px; height: 550px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; } 100% { background-position: 200% 0; }
+}
+
+/* ====== EMPTY STATE ====== */
+.empty-state { text-align: center; padding: 100px 20px; color: var(--text-light); grid-column: 1 / -1; }
+.empty-state-icon { font-size: 80px; margin-bottom: 20px; opacity: 0.3; }
+.empty-state-text { font-size: 20px; letter-spacing: 1px; }
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .section-title { font-size: 42px; letter-spacing: 2px; }
+  .products-grid { grid-template-columns: 1fr; gap: 20px; }
+  .product-image-container { height: 360px; }
+  .search-bar-wrapper input { font-size: 14px; padding: 13px 20px; }
+}
+
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  border-radius: 10px;
+}
+</style>
+
+<div class="page-wrapper">
+  <div class="content-wrapper">
+    <div class="container-fluid px-4">
+
+      <h1 class="section-title">Search Results</h1>
+      <p class="section-subtitle" id="searchSubtitle">Curated for the modern wardrobe</p>
+
+      <!-- SEARCH BAR -->
+      <div class="search-bar-wrapper">
+        <input type="text" id="searchInput"
+               value="{{ search|escapejs }}"
+               placeholder="Search for dresses, jackets, trousers…"
+               oninput="handleSearchInput()" />
+      </div>
+
+      <!-- RESULTS COUNT -->
+      <p class="results-meta" id="resultsMeta"></p>
+
+      <!-- PRODUCTS GRID -->
+      <div id="product-container" class="products-grid"></div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const token = localStorage.getItem("access_token");
+let searchQuery = "{{ search|escapejs }}";
+
+/* ── Live input handler ── */
+function handleSearchInput() {
+  searchQuery = document.getElementById("searchInput").value.trim();
+  updateSubtitle();
+  fetchProducts(searchQuery);
+}
+
+function updateSubtitle() {
+  const el = document.getElementById("searchSubtitle");
+  el.textContent = searchQuery
+    ? `Showing results for "${searchQuery}"`
+    : "Curated for the modern wardrobe";
+}
+
+/* ── Fetch products ── */
+function fetchProducts(query) {
+  const container   = document.getElementById("product-container");
+  const metaEl      = document.getElementById("resultsMeta");
+  metaEl.textContent = "";
+
+  container.innerHTML = `
+    <div class="loading-skeleton"></div>
+    <div class="loading-skeleton"></div>
+    <div class="loading-skeleton"></div>`;
+
+  fetch(`/search_api?search=${encodeURIComponent(query)}`)
+    .then(r => r.json())
+    .then(data => {
+      container.innerHTML = "";
+
+      if (!data || !data.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🔍</div>
+            <div class="empty-state-text">No products found for "${query}"</div>
+          </div>`;
+        return;
+      }
+
+      metaEl.textContent = `${data.length} item${data.length !== 1 ? "s" : ""} found`;
+
+      data.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.style.animationDelay = `${index * 0.08}s`;
+        card.innerHTML = `
+          <div class="product-card">
+            <div class="product-image-container">
+              <img class="product-img"
+                   src="${item.pimage1 || 'https://via.placeholder.com/400x420/F5EFE7/8B7355?text=No+Image'}"
+                   alt="${item.pname}"
+                   onclick="showProductDetails(${item.pid})"
+                   onerror="this.src='https://via.placeholder.com/400x420/F5EFE7/8B7355?text=No+Image'">
+
+              <button class="wishlist-btn" onclick="addToWishlist('${item.pid}')">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </button>
+
+              <div class="product-overlay">
+                <button class="quick-view-btn" onclick="showProductDetails(${item.pid})">Quick View</button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <div class="product-category">${item.type || 'Featured'}</div>
+              <div class="product-title">${item.pname}</div>
+              <div class="product-footer">
+                <span class="price-tag">₹${Number(item.price).toLocaleString('en-IN')}</span>
+                
+              </div>
+            </div>
+          </div>`;
+        container.appendChild(card);
+      });
+    })
+    .catch(() => {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-text">Failed to load products. Please try again.</div>
+        </div>`;
+    });
+}
+
+/* ── Cart ── */
+
+/* ── Wishlist ── */
+function addToWishlist(pid) {
+  fetch("/wishlist", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRFToken": "{{ csrf_token }}",
+      "Authorization": "Bearer " + token
+    },
+    body: JSON.stringify({ id: pid })
+  })
+  .then(r => r.json())
+  .then(d => alert(d.message || "Added to wishlist ❤️"));
+}
+
+/* ── Details ── */
+function showProductDetails(pid) {
+  window.location.href = `/product_detail?pid=${pid}`;
+}
+
+/* ── Init ── */
+document.addEventListener("DOMContentLoaded", () => {
+  updateSubtitle();
+  fetchProducts(searchQuery);
+});
+</script>
+
+{% endblock body %}

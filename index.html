@@ -1,0 +1,1014 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home | Our Best Products{% endblock %}
+
+{% block body %}
+
+<style>
+/* =========================
+   ENHANCED COLOR PALETTE
+========================= */
+:root {
+    --cream: #FAF8F5;
+    --ivory: #FFF9F0;
+    --sand: #E8DFD0;
+    --taupe: #C9B8A8;
+    --terracotta: #D4856A;
+    --rust: #B86A50;
+    --charcoal: #2B2520;
+    --soft-black: #1A1614;
+    --sage: #A8B5A0;
+    --blush: #F4E4DD;
+}
+
+/* =========================
+   SMOOTH SCROLL
+========================= */
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================
+   ADVANCED KEYFRAMES
+========================= */
+@keyframes elegantFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(60px) scale(0.95);
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes floatGentle {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(2deg);
+    }
+}
+
+@keyframes shimmerGold {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* Rouvenat-style curtain animation with beige color */
+@keyframes curtainSlideDown {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes curtainSlideUp {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-100%);
+    }
+}
+
+body {
+    background: linear-gradient(135deg, var(--ivory) 0%, var(--cream) 50%, var(--blush) 100%);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =========================
+   PAGE TRANSITION CURTAIN (Rouvenat style with beige)
+========================= */
+.page-transition-curtain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #E8DCC8; /* Warm beige like Rouvenat */
+    z-index: 10000;
+    transform: translateY(-100%);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-transition-curtain.active {
+    pointer-events: all;
+}
+
+.page-transition-curtain.closing {
+    animation: curtainSlideDown 0.7s cubic-bezier(0.83, 0, 0.17, 1) forwards;
+}
+
+.page-transition-curtain.opening {
+    transform: translateY(0);
+    animation: curtainSlideUp 0.7s cubic-bezier(0.83, 0, 0.17, 1) forwards;
+}
+
+/* Loading spinner for transition */
+.transition-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(139, 115, 85, 0.2);
+    border-top-color: #8B7355;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.page-transition-curtain.closing .transition-spinner {
+    opacity: 1;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+    padding: 120px 15px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, 
+        rgba(255, 249, 240, 0.9) 0%, 
+        rgba(244, 228, 221, 0.7) 100%);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--terracotta) 0%, transparent 70%);
+    opacity: 0.1;
+    top: -200px;
+    right: -200px;
+    animation: floatGentle 15s ease-in-out infinite;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--sage) 0%, transparent 70%);
+    opacity: 0.08;
+    bottom: -150px;
+    left: -150px;
+    animation: floatGentle 20s ease-in-out infinite reverse;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-weight: 300;
+    font-size: 4rem;
+    color: var(--charcoal);
+    margin-bottom: 25px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    animation: elegantFadeIn 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    color: var(--rust);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    animation: elegantFadeIn 1.2s 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.hero p {
+    color: var(--taupe);
+    font-size: 1.2rem;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+    animation: elegantFadeIn 1.2s 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.hero-divider {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--terracotta) 50%, 
+        transparent 100%);
+    margin: 40px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-divider::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--rust) 50%, 
+        transparent 100%);
+    animation: shimmerGold 3s ease-in-out infinite;
+}
+
+/* =========================
+   CATEGORY SECTION - Enhanced Scroll Animations
+========================= */
+.category-section {
+    margin-bottom: 120px;
+    opacity: 0;
+    transform: translateY(120px);
+    transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.category-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.category-header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.category-title {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.category-section.visible .category-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.category-title::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--terracotta), transparent);
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s;
+}
+
+.category-section.visible .category-title::after {
+    width: 100%;
+}
+
+.category-description {
+    color: var(--taupe);
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
+}
+
+.category-section.visible .category-description {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.view-all-link {
+    display: inline-block;
+    color: var(--rust);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 0;
+    position: relative;
+    transition: all 0.4s ease;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.category-section.visible .view-all-link {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s;
+}
+
+.view-all-link::after {
+    content: '→';
+    margin-left: 10px;
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+.view-all-link:hover {
+    color: var(--terracotta);
+    letter-spacing: 3px;
+}
+
+.view-all-link:hover::after {
+    transform: translateX(8px);
+}
+
+/* =========================
+   MAGAZINE LAYOUTS
+========================= */
+/* =========================
+   MAGAZINE LAYOUTS
+========================= */
+
+/* Layout 1: Large left hero + 3 stacked right */
+.product-grid.layout-1 {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 3px;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 600px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.product-grid.layout-1 .product-card:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    height: auto;
+}
+
+.product-grid.layout-1 .product-card:nth-child(2),
+.product-grid.layout-1 .product-card:nth-child(3),
+.product-grid.layout-1 .product-card:nth-child(4) {
+    grid-column: 2;
+    height: auto;
+}
+
+/* Layout 2: Wide top-left + tall right + 2 equal bottom-left */
+.product-grid.layout-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 580px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.product-grid.layout-2 .product-card:nth-child(1) {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    height: auto;
+}
+
+.product-grid.layout-2 .product-card:nth-child(2) {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    height: auto;
+}
+
+.product-grid.layout-2 .product-card:nth-child(3) {
+    grid-column: 1;
+    grid-row: 2;
+    height: auto;
+}
+
+.product-grid.layout-2 .product-card:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+    height: auto;
+}
+
+/* Layout 3: Full-width top banner + 3 equal bottom */
+.product-grid.layout-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1.4fr 1fr;
+    gap: 3px;
+    max-width: 1300px;
+    margin: 0 auto;
+    height: 580px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.product-grid.layout-3 .product-card:nth-child(1) {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    height: auto;
+}
+
+.product-grid.layout-3 .product-card:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    height: auto;
+}
+
+.product-grid.layout-3 .product-card:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+    height: auto;
+}
+
+.product-grid.layout-3 .product-card:nth-child(4) {
+    grid-column: 3;
+    grid-row: 2;
+    height: auto;
+}
+
+/* Layout 4: 2x2 unequal rows */
+.product-grid.layout-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 320px 220px;
+    gap: 3px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.product-grid.layout-4 .product-card {
+    height: auto;
+}
+
+.product-grid.layout-4 .product-card:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.product-grid.layout-4 .product-card:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.product-grid.layout-4 .product-card:nth-child(3) {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.product-grid.layout-4 .product-card:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+
+/* =========================
+   PRODUCT CARD - JS Timler Style Scroll Animation
+========================= */
+.product-card {
+    background: #ffffff;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    opacity: 0;
+    border: 1px solid var(--sand);
+    will-change: transform, opacity;
+}
+
+/* Individual card animation states - will be controlled by JS */
+.product-card.animate-in {
+    animation: slideUpReveal 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes slideUpReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Staggered delays - will be applied via JS */
+.product-card:nth-child(1).animate-in { animation-delay: 0.1s; }
+.product-card:nth-child(2).animate-in { animation-delay: 0.25s; }
+.product-card:nth-child(3).animate-in { animation-delay: 0.4s; }
+.product-card:nth-child(4).animate-in { animation-delay: 0.55s; }
+
+/* =========================
+   PRODUCT IMAGE - Parallax on Scroll
+========================= */
+.product-image-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--sand) 0%, var(--taupe) 100%);
+    position: relative;
+}
+
+.product-image-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, 
+        transparent 0%, 
+        rgba(0, 0, 0, 0.05) 100%);
+    z-index: 1;
+    transition: background 0.6s ease;
+}
+
+.product-card:hover .product-image-wrapper::before {
+    background: linear-gradient(180deg, 
+        rgba(212, 133, 106, 0.15) 0%, 
+        rgba(0, 0, 0, 0.25) 100%);
+}
+
+.product-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    filter: grayscale(0%) brightness(1);
+    will-change: transform;
+}
+
+.product-card:hover .product-image-wrapper img {
+    transform: scale(1.08);
+    filter: grayscale(0%) brightness(1.05);
+}
+
+/* =========================
+   WISHLIST HEART
+========================= */
+.wishlist-heart {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.product-card:hover .wishlist-heart {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+.wishlist-heart:hover {
+    background: var(--terracotta);
+    transform: scale(1.15) rotate(10deg);
+}
+
+.wishlist-heart svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--rust);
+    stroke-width: 2;
+    fill: none;
+    transition: all 0.3s ease;
+}
+
+.wishlist-heart:hover svg {
+    fill: #ffffff;
+    stroke: #ffffff;
+}
+
+/* =========================
+   NEW BADGE
+========================= */
+.new-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--rust);
+    color: #ffffff;
+    padding: 6px 14px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    z-index: 3;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-card:hover .new-badge {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* =========================
+   QUICK SHOP
+========================= */
+.quick-shop {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(30px);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    color: var(--charcoal);
+    padding: 12px 35px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--taupe);
+    border-radius: 50px;
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 3;
+    cursor: pointer;
+}
+
+.product-card:hover .quick-shop {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.quick-shop:hover {
+    background: var(--charcoal);
+    color: #ffffff;
+    border-color: var(--charcoal);
+}
+
+/* =========================
+   LOADING SKELETON
+========================= */
+.loading-skeleton {
+    background: linear-gradient(90deg, 
+        var(--sand) 25%, 
+        var(--taupe) 50%, 
+        var(--sand) 75%);
+    background-size: 200% 100%;
+    animation: shimmerGold 2s infinite;
+    height: 100%;
+}
+
+/* =========================
+   SCROLL PROGRESS BAR
+========================= */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--terracotta), var(--rust));
+    z-index: 1000;
+    transition: width 0.1s ease;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1024px) {
+    .product-grid.layout-2,
+    .product-grid.layout-3,
+    .product-grid.layout-4 {
+        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-rows: auto !important;
+    }
+    
+    .product-grid.layout-2 .product-card:first-child {
+        grid-row: auto !important;
+        height: 400px !important;
+    }
+    
+    .product-grid .product-card {
+        height: 350px !important;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+        letter-spacing: 3px;
+    }
+    
+    .category-title {
+        font-size: 1.8rem;
+        letter-spacing: 3px;
+    }
+    
+    .product-grid.layout-1,
+    .product-grid.layout-2,
+    .product-grid.layout-3,
+    .product-grid.layout-4 {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .product-grid .product-card {
+        height: 300px !important;
+    }
+}
+
+/* =========================
+   CUSTOM SCROLLBAR
+========================= */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--terracotta) 0%, var(--rust) 100%);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--rust) 0%, var(--charcoal) 100%);
+}
+</style>
+
+<!-- Page Transition Curtain (Rouvenat style) -->
+<div class="page-transition-curtain" id="pageTransition">
+    <div class="transition-spinner"></div>
+</div>
+
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <div class="hero-subtitle">Discover</div>
+        <h1>Our Collection</h1>
+        <div class="hero-divider"></div>
+        <p>Timeless pieces crafted with care and designed for the modern wardrobe</p>
+    </div>
+</div>
+
+<!-- CATEGORY CONTAINER -->
+<div class="container" id="category-container"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const layouts = ['layout-1', 'layout-2', 'layout-3', 'layout-4'];
+    let currentLayoutIndex = 0;
+    let isNavigating = false;
+
+    // Check if returning from another page
+    const isReturning = sessionStorage.getItem('returning') === 'true';
+    
+    // Page entrance animation
+    const pageTransition = document.getElementById('pageTransition');
+    
+    if (isReturning) {
+        // Coming back from product page - slide up the curtain
+        pageTransition.classList.add('opening');
+        sessionStorage.removeItem('returning');
+        
+        setTimeout(() => {
+            pageTransition.style.display = 'none';
+        }, 700);
+    } else {
+        // Initial page load - no curtain
+        pageTransition.style.display = 'none';
+    }
+
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+        const scrollProgress = document.getElementById('scrollProgress');
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (window.scrollY / scrollHeight) * 100;
+        scrollProgress.style.width = scrolled + '%';
+    });
+
+    // Enhanced parallax effect on hero
+    const hero = document.querySelector('.hero');
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        if (hero) {
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            hero.style.opacity = Math.max(0, 1 - (scrolled / 500));
+        }
+    });
+
+    // JS Timler style - Image parallax on scroll
+    function updateImageParallax() {
+        const productCards = document.querySelectorAll('.product-card');
+        
+        productCards.forEach(card => {
+            const rect = card.getBoundingClientRect();
+            const cardCenter = rect.top + rect.height / 2;
+            const windowCenter = window.innerHeight / 2;
+            const distanceFromCenter = cardCenter - windowCenter;
+            
+            // Calculate parallax offset
+            const parallaxAmount = distanceFromCenter * 0.1;
+            
+            const img = card.querySelector('.product-image-wrapper img');
+            if (img) {
+                img.style.transform = `translateY(${parallaxAmount}px) scale(1.1)`;
+            }
+        });
+    }
+
+    // Throttle scroll event for performance
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                updateImageParallax();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+
+    // Enhanced Category Section Observer
+    const categoryObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.05,
+        rootMargin: '0px 0px -100px 0px'
+    });
+
+    // Product Card Animation Observer (JS Timler style)
+    const productCardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+            }
+        });
+    }, {
+        threshold: 0.2,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    // Page Transition Navigation - Rouvenat style
+    function handleProductClick(e, pid) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        if (isNavigating) return;
+        isNavigating = true;
+        
+        const transition = document.getElementById('pageTransition');
+        transition.style.display = 'flex';
+        transition.classList.add('closing');
+        
+        // Set flag that we're navigating away
+        sessionStorage.setItem('navigating', 'true');
+        
+        setTimeout(() => {
+            window.location.href = `/product_detail?pid=${pid}`;
+        }, 500);
+    }
+
+    fetch("/category_api")
+        .then(res => res.json())
+        .then(categories => {
+            const container = document.getElementById("category-container");
+
+            categories.forEach((category, index) => {
+                const section = document.createElement("div");
+                section.className = "category-section";
+                
+                const layoutClass = layouts[currentLayoutIndex % layouts.length];
+                currentLayoutIndex++;
+
+                section.innerHTML = `
+                    <div class="category-header">
+                        <div class="category-title">${category.cname}</div>
+                        <div class="category-description">Explore our curated selection</div>
+                        <a href="/clothing?category_id=${category.cid}" class="view-all-link">View Collection</a>
+                    </div>
+                    <div class="product-grid ${layoutClass}" id="products-${category.cid}">
+                        <div class="loading-skeleton"></div>
+                        <div class="loading-skeleton"></div>
+                        <div class="loading-skeleton"></div>
+                        <div class="loading-skeleton"></div>
+                    </div>
+                `;
+
+                container.appendChild(section);
+                categoryObserver.observe(section);
+
+                fetch(`/clothing_api?category_id=${category.cid}`)
+                    .then(res => res.json())
+                    .then(products => {
+                        const grid = document.getElementById(`products-${category.cid}`);
+
+                        if (!products || products.length === 0) {
+                            grid.innerHTML = `<div style="grid-column: 1/-1; padding: 60px; text-align: center; color: var(--taupe);">Coming Soon</div>`;
+                            return;
+                        }
+
+                        const showProducts = products.slice(0, 4);
+
+                        grid.innerHTML = showProducts.map((p, idx) => `
+                            <div class="product-card" data-pid="${p.pid}">
+                                
+                                <div class="wishlist-heart" onclick="event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </div>
+                                
+                                ${idx === 0 ? '<div class="new-badge">New</div>' : ''}
+                                
+                                <div class="quick-shop" onclick="event.stopPropagation();">Quick Shop</div>
+
+                                <div class="product-image-wrapper">
+                                    <img src="${p.pimage1 || '/static/images/placeholder.jpg'}"
+                                         alt="${p.pname}"
+                                         loading="lazy"
+                                         onerror="this.src='/static/images/placeholder.jpg'">
+                                </div>
+                            </div>
+                        `).join("");
+                        
+                        setTimeout(() => {
+                            const productCards = grid.querySelectorAll('.product-card');
+                            
+                            productCards.forEach(card => {
+                                productCardObserver.observe(card);
+                                
+                                card.addEventListener('click', (e) => {
+                                    if (!isNavigating) {
+                                        handleProductClick(e, card.dataset.pid);
+                                    }
+                                });
+                            });
+                            
+                            // Initial parallax calculation
+                            updateImageParallax();
+                        }, 100);
+                    })
+                    .catch(() => {
+                        document.getElementById(`products-${category.cid}`)
+                            .innerHTML = `<div style="grid-column: 1/-1; padding: 60px; text-align: center; color: var(--taupe);">Unable to load products</div>`;
+                    });
+            });
+        });
+});
+
+// Handle back button navigation
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted || (performance.navigation && performance.navigation.type === 2)) {
+        // User navigated back
+        sessionStorage.setItem('returning', 'true');
+        window.location.reload();
+    }
+});
+</script>
+
+{% endblock %}

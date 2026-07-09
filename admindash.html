@@ -1,0 +1,461 @@
+{% extends "adminbase.html" %}
+{% load static %}
+{% block extra_head %}
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  
+  --ink:#f0f0f0; --ink2:#888;
+  --accent-light:rgba(45,106,79,.15);
+  --yellow:#f4a261; --blue:#457b9d; --purple:#7c6af7; --red:#e76f51;
+  --rad:14px; --shadow:0 2px 16px rgba(0,0,0,.5);
+}
+body{font-family:'Epilogue',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
+
+/* ── Header ── */
+header{
+  background:#0d0d0d;border-bottom:1px solid var(--border);
+  padding:0 36px;height:62px;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:100;
+}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.5px;}
+.logo span{color:var(--yellow);}
+.hright{display:flex;align-items:center;gap:20px;font-size:13px;color:var(--ink2);}
+.hright strong{color:var(--ink);}
+.refresh-btn{
+  padding:6px 16px;border-radius:8px;background:rgba(255,255,255,.06);
+  border:1px solid var(--border);color:var(--ink);font-size:12px;
+  font-family:'JetBrains Mono',monospace;cursor:pointer;transition:.2s;
+}
+.refresh-btn:hover{background:rgba(255,255,255,.12);border-color:#444;}
+
+/* ── Layout ── */
+.page{padding:28px 36px 60px;}
+.sec{
+  font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--ink2);margin:32px 0 14px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec::after{content:'';flex:1;height:1px;background:var(--border);}
+.sec:first-child{margin-top:0;}
+
+/* ── KPI Grid ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.kpi{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--rad);
+  padding:20px 22px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;cursor:default;
+}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.6);}
+.kpi::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--kc,var(--accent)),transparent);
+}
+.kpi-icon{font-size:20px;margin-bottom:12px;}
+.kpi-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ink2);margin-bottom:8px;}
+.kpi-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.5px;}
+.kpi-badge{
+  font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:8px;
+  display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;
+}
+.up{background:rgba(45,106,79,.2);color:#4ade80;}
+.down{background:rgba(231,111,81,.2);color:#f87171;}
+.neutral{background:rgba(255,255,255,.07);color:var(--ink2);}
+
+/* ── Cards ── */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--rad);padding:24px;box-shadow:var(--shadow);
+}
+.ct{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:3px;}
+.cs{font-size:12px;color:var(--ink2);margin-bottom:18px;}
+
+/* ── Chart grids ── */
+.g2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.g2b{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+canvas{max-height:230px;}
+
+/* ── Products ranked list ── */
+.pi{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.pi:last-child{border:none;}
+.pi-rank{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink2);width:20px;text-align:center;}
+.pi-name{flex:1;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pi-sub{font-size:10px;color:var(--ink2);}
+.pi-bar-bg{width:60px;height:4px;background:#222;border-radius:2px;overflow:hidden;flex-shrink:0;}
+.pi-bar{height:100%;background:var(--accent);border-radius:2px;transition:width 1s cubic-bezier(.16,1,.3,1);}
+.pi-cnt{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--accent);min-width:28px;text-align:right;}
+
+/* ── Stars ── */
+.stars{color:#f4a261;font-size:12px;letter-spacing:1px;}
+.star-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.star-row:last-child{border:none;}
+.star-name{flex:1;font-size:13px;font-weight:500;}
+.star-count{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink2);}
+
+/* ── Low stock ── */
+.stock-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.stock-row:last-child{border:none;}
+.stock-name{flex:1;font-size:13px;}
+.stock-qty{
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;
+  padding:2px 8px;border-radius:6px;
+}
+.qty-critical{background:rgba(231,111,81,.2);color:#f87171;}
+.qty-low{background:rgba(244,162,97,.2);color:#f4a261;}
+
+/* ── Table ── */
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:700px;}
+thead th{
+  font-family:'Syne',sans-serif;font-size:10px;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--ink2);padding:0 14px 10px;
+  text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;
+}
+tbody tr{transition:background .15s;}
+tbody tr:hover{background:#1a1a1a;}
+tbody td{padding:11px 14px;font-size:13px;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border:none;}
+.oid{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink2);}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.pill-pending  {background:rgba(244,162,97,.15);color:#f4a261;}
+.pill-delivered,.pill-Delivered{background:rgba(74,222,128,.15);color:#4ade80;}
+.pill-shipped,.pill-Shipped    {background:rgba(69,123,157,.2);color:#7dd3fc;}
+.pill-confirmed,.pill-Confirmed{background:rgba(124,106,247,.2);color:#a78bfa;}
+.pill-cancelled,.pill-Cancelled{background:rgba(231,111,81,.15);color:#f87171;}
+.pill-paid     {background:rgba(74,222,128,.15);color:#4ade80;}
+.pill-cod      {background:rgba(244,162,97,.15);color:#f4a261;}
+.pill-online   {background:rgba(124,106,247,.2);color:#a78bfa;}
+
+/* ── Loader / Error ── */
+.loader{display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:50px;color:var(--ink2);font-size:14px;}
+.spin{width:20px;height:20px;border:2px solid var(--border);
+  border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err{background:rgba(231,111,81,.1);border:1px solid rgba(231,111,81,.3);
+  border-radius:10px;padding:16px 20px;color:#f87171;font-size:13px;margin-bottom:20px;}
+.err code{background:rgba(255,255,255,.07);padding:1px 6px;border-radius:4px;}
+
+/* ── Fade ── */
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fade{animation:up .35s ease both;}
+.d1{animation-delay:.05s}.d2{animation-delay:.1s}
+.d3{animation-delay:.15s}.d4{animation-delay:.2s}.d5{animation-delay:.25s}
+</style>
+{% endblock %}
+
+{% comment %} <header>
+
+</header> {% endcomment %}
+{% block body %}
+<div class="topbar-title" id="page-title">Dashboard</div>
+<div class="page  active">
+  <div id="err"></div>
+
+  <!-- KPI -->
+  <div class="sec">Overview</div>
+  <div class="kpi-grid fade d1" id="kpi-grid">
+    <div class="loader" style="grid-column:1/-1"><div class="spin"></div> Loading…</div>
+  </div>
+
+  <!-- Revenue + Status -->
+  <div class="sec">Sales</div>
+  <div class="g2 fade d2">
+    <div class="card">
+      <div class="ct">Monthly Revenue</div>
+      <div class="cs">Total bill amount — last 12 months</div>
+      <canvas id="revenueChart"></canvas>
+    </div>
+    <div class="card">
+      <div class="ct">Order Status</div>
+      <div class="cs">Breakdown by order_status</div>
+      <canvas id="statusChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Category + Payment + Most Ordered -->
+  <div class="sec">Products & Payments</div>
+  <div class="g3 fade d3">
+    <div class="card">
+      <div class="ct">Category Revenue</div>
+      <div class="cs">Revenue by product category</div>
+      <canvas id="categoryChart"></canvas>
+    </div>
+    <div class="card">
+      <div class="ct">Payment Status</div>
+      <div class="cs">Payment breakdown</div>
+      <canvas id="paymentChart"></canvas>
+    </div>
+    <div class="card">
+      <div class="ct">Monthly Orders</div>
+      <div class="cs">Order volume per month</div>
+      <canvas id="ordersChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Most Ordered + Top Rated + Low Stock -->
+  <div class="sec">Product Insights</div>
+  <div class="g3 fade d4">
+    <div class="card">
+      <div class="ct">Most Ordered</div>
+      <div class="cs">Top 8 by quantity sold</div>
+      <div id="most-ordered-list"><div class="loader"><div class="spin"></div></div></div>
+    </div>
+    <div class="card">
+      <div class="ct">Top Rated</div>
+      <div class="cs">Highest avg star rating</div>
+      <div id="top-rated-list"><div class="loader"><div class="spin"></div></div></div>
+    </div>
+    <div class="card">
+      <div class="ct">Low Stock ⚠</div>
+      <div class="cs">Products with qty ≤ 5</div>
+      <div id="low-stock-list"><div class="loader"><div class="spin"></div></div></div>
+    </div>
+  </div>
+
+  <!-- Orders Table -->
+  <div class="sec">Recent Orders</div>
+  <div class="card fade d5" id="orders-card">
+    <div class="loader"><div class="spin"></div> Fetching orders…</div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_script %}
+<script>
+// ── Change to your Django URL ──────────────────────────────────────
+const API = "/admin_dashboard";
+const token = localStorage.getItem("admin_access_token");
+
+let charts = {};
+Chart.defaults.font.family = "'JetBrains Mono',monospace";
+Chart.defaults.color       = "#666";
+Chart.defaults.borderColor = "#222";
+
+function kill(){ Object.values(charts).forEach(c=>c?.destroy()); charts={}; }
+
+const fc = n => n>=1e6 ? "₹"+(n/1e6).toFixed(2)+"M"
+               : n>=1e3 ? "₹"+(n/1e3).toFixed(1)+"K"
+               : "₹"+parseFloat(n).toFixed(0);
+
+function badge(val){
+  if(val==null) return `<span class="kpi-badge neutral">—</span>`;
+  return val>=0
+    ? `<span class="kpi-badge up">↑ ${val}%</span>`
+    : `<span class="kpi-badge down">↓ ${Math.abs(val)}%</span>`;
+}
+
+const TOOLTIP = { backgroundColor:"#1a1a1a", borderColor:"#333", borderWidth:1,
+                  titleColor:"#f0f0f0", bodyColor:"#aaa" };
+
+// ── KPI Cards ─────────────────────────────────────────────────────
+function renderKPI(s){
+  const defs = [
+    { label:"Total Revenue",    val:fc(s.total_revenue),            icon:"💰", color:"#2d6a4f", badge:badge(s.revenue_growth) },
+    { label:"Total Orders",     val:s.total_orders.toLocaleString(),icon:"📦", color:"#457b9d", badge:badge(s.orders_growth) },
+    { label:"Registered Users", val:s.total_users.toLocaleString(), icon:"👤", color:"#7c6af7", badge:`<span class="kpi-badge neutral">all time</span>` },
+    { label:"Total Products",   val:s.total_products,               icon:"🛍", color:"#f4a261", badge:`<span class="kpi-badge neutral">in catalog</span>` },
+    { label:"Avg Order Value",  val:fc(s.avg_order_value),          icon:"📊", color:"#e76f51", badge:`<span class="kpi-badge neutral">per order</span>` },
+    { label:"Active Coupons",   val:s.active_cupons,                icon:"🎟", color:"#06b6d4", badge:`<span class="kpi-badge neutral">valid now</span>` },
+    { label:"Total Reviews",    val:s.total_reviews,                icon:"⭐", color:"#eab308", badge:`<span class="kpi-badge neutral">avg ${s.avg_rating}★</span>` },
+    { label:"This Month Rev",   val:fc(s.this_month_revenue),       icon:"📈", color:"#10b981", badge:badge(s.revenue_growth) },
+  ];
+  document.getElementById("kpi-grid").innerHTML = defs.map(d=>
+    `<div class="kpi" style="--kc:${d.color}">
+       <div class="kpi-icon">${d.icon}</div>
+       <div class="kpi-label">${d.label}</div>
+       <div class="kpi-val">${d.val}</div>
+       ${d.badge}
+     </div>`).join("");
+  // fix grid to 4 cols
+  document.getElementById("kpi-grid").style.gridTemplateColumns="repeat(4,1fr)";
+}
+
+// ── Revenue Line ──────────────────────────────────────────────────
+function renderRevenue(data){
+
+  charts.rev = new Chart(document.getElementById("revenueChart"),{
+    type:"line",
+    data:{
+      labels: data.map(d=>d.month),
+      datasets:[{
+         label:"Revenue", data:data.map(d=>d.revenue),
+        borderColor:"#7c6af7",
+        backgroundColor:"rgba(124,106,247,.12)",
+        fill:true, tension:.42,
+        pointBackgroundColor:"#7c6af7",
+        pointRadius:4, pointHoverRadius:7, borderWidth:2.5,
+      }]
+    },
+    options:{responsive:true,
+      plugins:{legend:{display:false},tooltip:{...TOOLTIP,callbacks:{label:c=>" "+fc(c.raw)}}},
+      scales:{x:{grid:{color:"#1c1c1c"}},y:{grid:{color:"#1c1c1c"},ticks:{callback:v=>fc(v)}}}}
+  });
+}
+
+
+function renderOrdersBar(data){
+  charts.ordbar = new Chart(document.getElementById("ordersChart"),{
+    type:"bar",
+    data:{
+      labels:data.map(d=>d.month),
+      datasets:[{
+        label:"Orders", data:data.map(d=>d.orders),
+        backgroundColor:"rgba(69,123,157,.6)", borderColor:"#457b9d",
+        borderWidth:1.5, borderRadius:4, borderSkipped:false,
+      }]
+    },
+    options:{responsive:true,
+      plugins:{legend:{display:false},tooltip:{...TOOLTIP}},
+      scales:{x:{grid:{display:false}},y:{grid:{color:"#1c1c1c"}}}}
+  });
+}
+
+// ── Status Donut ──────────────────────────────────────────────────
+const SC={pending:"#f4a261",delivered:"#4ade80",Delivered:"#4ade80",
+          shipped:"#7dd3fc",Shipped:"#7dd3fc",confirmed:"#a78bfa",
+          Confirmed:"#a78bfa",cancelled:"#f87171",Cancelled:"#f87171"};
+function renderStatus(data){
+  charts.status = new Chart(document.getElementById("statusChart"),{
+    type:"doughnut",
+    data:{labels:data.map(d=>d.status),
+      datasets:[{data:data.map(d=>d.count),
+        backgroundColor:data.map(d=>SC[d.status]||"#555"),
+        hoverOffset:8, borderWidth:2, borderColor:"#111"}]},
+    options:{responsive:true,cutout:"62%",
+      plugins:{legend:{position:"bottom",labels:{boxWidth:8,padding:12,font:{size:10},color:"#888"}},
+        tooltip:{...TOOLTIP}}}
+  });
+}
+
+// ── Category Bar ──────────────────────────────────────────────────
+const COLORS=["#2d6a4f","#457b9d","#7c6af7","#f4a261","#e76f51","#06b6d4","#eab308"];
+function renderCategory(data){
+  charts.cat = new Chart(document.getElementById("categoryChart"),{
+    type:"bar",
+    data:{labels:data.map(d=>d.category),
+      datasets:[{label:"Revenue",data:data.map(d=>d.revenue),
+        backgroundColor:data.map((_,i)=>COLORS[i%COLORS.length]+"99"),
+        borderColor:data.map((_,i)=>COLORS[i%COLORS.length]),
+        borderWidth:1.5, borderRadius:4, borderSkipped:false}]},
+    options:{responsive:true,
+      plugins:{legend:{display:false},tooltip:{...TOOLTIP,callbacks:{label:c=>" "+fc(c.raw)}}},
+      scales:{x:{grid:{display:false}},y:{grid:{color:"#1c1c1c"},ticks:{callback:v=>fc(v)}}}}
+  });
+}
+
+// ── Payment Donut ─────────────────────────────────────────────────
+const PC={pending:"#f4a261",paid:"#4ade80",cod:"#f4a261",online:"#a78bfa",
+          Paid:"#4ade80",COD:"#f4a261",Online:"#a78bfa"};
+function renderPayment(data){
+  charts.pay = new Chart(document.getElementById("paymentChart"),{
+    type:"doughnut",
+    data:{labels:data.map(d=>d.payment),
+      datasets:[{data:data.map(d=>d.count),
+        backgroundColor:data.map(d=>PC[d.payment]||"#555"),
+        hoverOffset:8, borderWidth:2, borderColor:"#111"}]},
+    options:{responsive:true,cutout:"62%",
+      plugins:{legend:{position:"bottom",labels:{boxWidth:8,padding:12,font:{size:10},color:"#888"}},
+        tooltip:{...TOOLTIP}}}
+  });
+}
+
+
+function renderMostOrdered(data){
+  const max = data[0]?.order_count||1;
+  document.getElementById("most-ordered-list").innerHTML = data.length
+    ? data.map((p,i)=>
+        `<div class="pi">
+           <div class="pi-rank">#${i+1}</div>
+           <div style="flex:1;overflow:hidden">
+             <div class="pi-name">${p.name}</div>
+             <div class="pi-sub">₹${p.price}</div>
+           </div>
+           <div class="pi-bar-bg"><div class="pi-bar" style="width:${((p.order_count/max)*100).toFixed(0)}%"></div></div>
+           <div class="pi-cnt">${p.order_count}</div>
+         </div>`).join("")
+    : `<div style="color:var(--ink2);font-size:13px;padding:20px 0">No order data yet</div>`;
+}
+
+
+function renderTopRated(data){
+  document.getElementById("top-rated-list").innerHTML = data.length
+    ? data.map(r=>{
+        const stars = "★".repeat(Math.round(r.avg_star))+"☆".repeat(5-Math.round(r.avg_star));
+        return `<div class="star-row">
+          <div class="star-name">${r.name}</div>
+          <div>
+            <div class="stars">${stars}</div>
+            <div class="star-count">${r.avg_star}★ · ${r.review_count} reviews</div>
+          </div>
+        </div>`;}).join("")
+    : `<div style="color:var(--ink2);font-size:13px;padding:20px 0">No reviews yet</div>`;
+}
+
+
+function renderLowStock(data){
+  document.getElementById("low-stock-list").innerHTML = data.length
+    ? data.map(p=>
+        `<div class="stock-row">
+           <div class="stock-name">${p.pname}<br><span style="font-size:10px;color:var(--ink2)">₹${p.price}</span></div>
+           <span class="stock-qty ${p.quantity<=2?'qty-critical':'qty-low'}">${p.quantity} left</span>
+         </div>`).join("")
+    : `<div style="color:#4ade80;font-size:13px;padding:20px 0">✓ All products well stocked</div>`;
+}
+
+// ── Orders Table ──────────────────────────────────────────────────
+function renderOrders(data){
+  const rows = data.map(o=>
+    `<tr>
+       <td><span class="oid">#${o.order_id}</span></td>
+       <td>${o.customer}<br><span style="font-size:11px;color:var(--ink2)">${o.email}</span></td>
+       <td><strong>${fc(o.total_bill)}</strong></td>
+       <td><span class="pill pill-${o.order_status}">${o.order_status}</span></td>
+       <td><span class="pill pill-${o.order_payment}">${o.order_payment}</span></td>
+       <td>${o.order_city}</td>
+       <td>${o.order_date}</td>
+     </tr>`).join("");
+  document.getElementById("orders-card").innerHTML =
+    `<div class="tbl-wrap"><table>
+       <thead><tr>
+         <th>Order ID</th><th>Customer</th><th>Total Bill</th>
+         <th>Status</th><th>Payment</th><th>City</th><th>Date</th>
+       </tr></thead>
+       <tbody>${rows}</tbody>
+     </table></div>`;
+}
+
+// ── Main ──────────────────────────────────────────────────────────
+async function load(){
+  document.getElementById("err").innerHTML="";
+  kill();
+  try{
+    const res = await fetch(API,{ headers:  {"Content-Type": "application/json","Authorization": "Bearer " + token} });
+    if(!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    const d = await res.json();
+
+    renderKPI(d.stats);
+    renderRevenue(d.monthly_sales);
+    renderOrdersBar(d.monthly_sales);
+    renderStatus(d.status_breakdown);
+    renderCategory(d.category_data);
+    renderPayment(d.payment_data);
+    renderMostOrdered(d.most_ordered);
+    renderTopRated(d.top_rated);
+    renderLowStock(d.low_stock);
+    renderOrders(d.recent_orders);
+
+    const el = document.getElementById("last-upd");
+    if(el) el.textContent = "Updated " + new Date().toLocaleTimeString();
+  } catch(e){
+    document.getElementById("err").innerHTML=
+      `<div class="err">⚠ API Error — <strong>${e.message}</strong><br>
+       Make sure Django is running and <code>${API}</code> is accessible.</div>`;
+  }
+}
+ load();
+</script>
+{% endblock %}

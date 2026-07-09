@@ -1,0 +1,531 @@
+{% load custom_filters %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirm Your Order</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-main: #F8F6F3;
+            --accent: #C17A4F;
+            --accent-dark: #8B5E3C;
+            --accent-gold: #D4A574;
+            --text-dark: #2C1810;
+            --text-light: #8B7355;
+            --border: #E8DCC8;
+        }
+
+        body {
+            background: var(--bg-main);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            color: var(--text-dark);
+        }
+
+        /* ── HEADINGS ── */
+        .page-title {
+            font-size: 36px; font-weight: 300; letter-spacing: 3px;
+            color: var(--text-dark); margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            font-size: 14px; color: var(--text-light);
+            letter-spacing: 2px; text-transform: uppercase;
+        }
+
+        /* ── CARD ── */
+        .elegant-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(44,24,16,0.07);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .elegant-card-header {
+            background: linear-gradient(135deg, #2C1810 0%, #4A2C1C 100%);
+            color: var(--accent-gold);
+            padding: 16px 24px;
+            font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .elegant-card-body { padding: 24px; }
+
+        /* ── ORDER TABLE ── */
+        .order-table {
+            width: 100%; border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .order-table thead tr {
+            background: rgba(212,165,116,0.12);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .order-table thead th {
+            padding: 12px 16px; font-size: 11px;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: var(--text-light); font-weight: 600;
+            font-family: "Cinzel", serif;
+        }
+
+        .order-table tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s ease;
+        }
+
+        .order-table tbody tr:hover { background: #FFF9F5; }
+
+        .order-table tbody td {
+            padding: 16px; vertical-align: middle;
+        }
+
+        .order-table tbody td:not(:first-child) { text-align: center; }
+
+        .product-cell { display: flex; align-items: center; gap: 14px; }
+
+        .product-thumb {
+            width: 56px; height: 56px; object-fit: cover;
+            border-radius: 10px; border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .product-cell-info { display: flex; flex-direction: column; gap: 6px; }
+
+        .product-cell-name { font-size: 16px; font-weight: 500; color: var(--text-dark); }
+
+        /* variant chips inside the table */
+        .variant-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+
+        .chip-size {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: rgba(212,165,116,0.12);
+            border: 1px solid var(--border);
+            border-radius: 5px; padding: 3px 10px;
+            font-size: 11px; letter-spacing: 1.5px;
+            text-transform: uppercase; color: var(--accent-dark); font-weight: 600;
+        }
+
+        .chip-size-label { color: var(--text-light); font-weight: 400; font-size: 10px; }
+
+        .chip-color {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: rgba(212,165,116,0.12);
+            border: 1px solid var(--border);
+            border-radius: 5px; padding: 3px 10px 3px 6px;
+            font-size: 11px; letter-spacing: 1px;
+            text-transform: uppercase; color: var(--accent-dark); font-weight: 600;
+        }
+
+        .color-dot {
+            width: 14px; height: 14px; border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.12);
+            flex-shrink: 0; box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+
+        .chip-color-label { color: var(--text-light); font-weight: 400; font-size: 10px; }
+
+        /* total row */
+        .total-row td {
+            padding: 18px 16px; font-size: 18px; font-weight: 600;
+            background: rgba(212,165,116,0.08);
+        }
+
+        .total-amount { color: var(--accent); font-size: 22px; font-weight: 700; }
+
+        /* ── FORM ── */
+        .form-label {
+            font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+            color: var(--text-light); font-weight: 500; margin-bottom: 6px;
+        }
+
+        .form-control {
+            border: 1px solid var(--border); border-radius: 10px;
+            padding: 12px 14px; font-size: 15px;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            color: var(--text-dark); background: #FDFBF8;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(212,165,116,0.15);
+            outline: none;
+        }
+
+        /* coupon */
+        .coupon-wrap { display: flex; gap: 10px; }
+
+        .btn-coupon {
+            background: transparent; border: 1px solid var(--accent);
+            color: var(--accent); padding: 12px 22px; border-radius: 10px;
+            font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+            font-weight: 500; white-space: nowrap; cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-coupon:hover { background: var(--accent); color: white; }
+
+        /* place order button */
+        .btn-place-order {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent-gold) 100%);
+            border: none; color: white; padding: 18px;
+            border-radius: 12px; font-size: 16px;
+            letter-spacing: 3px; text-transform: uppercase;
+            font-weight: 600; cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(139,94,60,0.3);
+            position: relative; overflow: hidden;
+        }
+
+        .btn-place-order::before {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 0; height: 0; border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transition: width 0.6s, height 0.6s;
+            transform: translate(-50%,-50%);
+        }
+
+        .btn-place-order:hover::before { width: 400px; height: 400px; }
+
+        .btn-place-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(139,94,60,0.45);
+        }
+
+        /* ── ORDER CONFIRMED ── */
+        .confirmed-wrap {
+            min-height: 100vh; display: flex;
+            align-items: center; justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .confirmed-card {
+            background: white; border-radius: 24px; padding: 60px 50px;
+            text-align: center; max-width: 560px; width: 100%;
+            box-shadow: 0 20px 60px rgba(44,24,16,0.12);
+            border: 1px solid var(--border);
+        }
+
+        .confirmed-icon {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: linear-gradient(135deg, #6B8E4E, #8BAD6A);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 28px; font-size: 36px;
+            box-shadow: 0 10px 30px rgba(107,142,78,0.35);
+        }
+
+        .confirmed-title {
+            font-size: 38px; font-weight: 300; letter-spacing: 2px;
+            color: var(--text-dark); margin-bottom: 10px;
+        }
+
+        .confirmed-subtitle {
+            font-size: 16px; color: var(--text-light); margin-bottom: 30px;
+        }
+
+        .confirmed-detail {
+            background: var(--bg-main); border-radius: 12px;
+            padding: 20px 24px; margin-bottom: 30px;
+            border: 1px solid var(--border);
+            display: flex; flex-direction: column; gap: 10px;
+        }
+
+        .confirmed-detail-row {
+            display: flex; justify-content: space-between;
+            font-size: 16px;
+        }
+
+        .confirmed-detail-row .label { color: var(--text-light); }
+        .confirmed-detail-row .value { font-weight: 600; color: var(--text-dark); }
+        .confirmed-detail-row .value.amount { color: var(--accent); font-size: 20px; }
+
+        .btn-orders {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent-gold));
+            color: white; border: none; padding: 16px 40px;
+            border-radius: 30px; font-size: 14px; letter-spacing: 2px;
+            text-transform: uppercase; font-weight: 600;
+            text-decoration: none; display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(139,94,60,0.3);
+        }
+
+        .btn-orders:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(139,94,60,0.4); color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ═══════════ CHECKOUT PAGE ═══════════ -->
+<div id="checkoutPage">
+<div class="container my-5">
+<div class="row justify-content-center">
+<div class="col-lg-9">
+
+    <div class="mb-4">
+        <h1 class="page-title">Confirm Your Order</h1>
+        <p class="page-subtitle">Review items & enter delivery details</p>
+    </div>
+
+    <!-- ORDER DETAILS TABLE -->
+    <div class="elegant-card">
+        <div class="elegant-card-header">Order Details</div>
+        <div class="elegant-card-body p-0">
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th style="text-align:left; padding-left:24px;">Product</th>
+                        <th>Price (₹)</th>
+                        <th>Qty</th>
+                        <th>Subtotal (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in productid %}
+                    <tr>
+                        <td style="padding-left:24px;">
+                            <div class="product-cell">
+                                {% comment %} {% if item.pid.pimage1 %}
+                                <img src="{{ item.pid.pimage1 }}" class="product-thumb"
+                                     onerror="this.style.display='none'">
+                                {% endif %} {% endcomment %}
+                                <div class="product-cell-info">
+                                    <span class="product-cell-name">{{ item.pid.pname }}</span>
+
+                                    <!-- ✅ SIZE + COLOR CHIPS -->
+                                    <div class="variant-chips">
+                                        {% if item.size %}
+                                        <div class="chip-size">
+                                            <span class="chip-size-label">Size</span>
+                                            {{ item.size }}
+                                        </div>
+                                        {% endif %}
+
+                                        {% if item.color %}
+                                        <div class="chip-color">
+                                           <!-- AFTER — pass color name as a data attribute, JS resolves it -->
+                                                <div class="color-dot" data-color="{{ item.color }}"></div>
+                                            <span class="chip-color-label">Color</span>
+                                            {{ item.color }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ item.pid.price }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.pid.price|mul:item.quantity }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="3" style="text-align:right; padding-right:20px;">
+                            Total Amount
+                        </td>
+                        <td class="total-amount" id="totalAmount">{{ total }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <!-- ADDRESS + FORM -->
+    <div class="elegant-card">
+        <div class="elegant-card-header">Delivery Address</div>
+        <div class="elegant-card-body">
+            <form id="orderForm">
+                {% csrf_token %}
+
+                <input type="hidden" name="userid"       value="{{ userid }}">
+                <input type="hidden" name="total_bill"   id="totalBillInput" value="{{ total }}">
+
+                <!-- pass product id, quantity, color, size as parallel lists -->
+                {% for item in productid %}
+                <input type="hidden" name="product_ids" value="{{ item.pid.pid }}">
+                <input type="hidden" name="quantities"  value="{{ item.quantity }}">
+                <input type="hidden" name="colors"      value="{{ item.color|default:'' }}">
+                <input type="hidden" name="sizes"        value="{{ item.size|default:'' }}">
+                {% endfor %}
+
+                <!-- Address -->
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <input type="text" name="order_address" class="form-control"
+                           value="{{ order_address }}" required>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">City</label>
+                        <input type="text" name="order_city" class="form-control"
+                               value="{{ order_city }}" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">State</label>
+                        <input type="text" name="order_state" class="form-control"
+                               value="{{ order_state }}" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Pincode</label>
+                        <input type="number" name="order_pincode" class="form-control"
+                               value="{{ order_pincode }}" required>
+                    </div>
+                </div>
+
+                <!-- Coupon -->
+                <div class="mb-4">
+                    <label class="form-label">Coupon Code (optional)</label>
+                    <div class="coupon-wrap">
+                        <input type="text" name="coupon_code" class="form-control"
+                               placeholder="Enter code">
+                        <button type="button" class="btn-coupon" onclick="validateCoupon()">
+                            Apply
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-place-order">
+                    Confirm &amp; Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+</div>
+</div>
+</div>
+</div>
+<!-- ═══════════ END CHECKOUT ═══════════ -->
+
+
+<!-- ═══════════ ORDER CONFIRMED ═══════════ -->
+<div id="orderConfirmedPage" class="d-none">
+    <div class="confirmed-wrap">
+        <div class="confirmed-card">
+            <div class="confirmed-icon">✓</div>
+            <h2 class="confirmed-title">Order Placed!</h2>
+            <p class="confirmed-subtitle">Thank you for shopping with us.</p>
+
+            <div class="confirmed-detail">
+                <div class="confirmed-detail-row">
+                    <span class="label">Order ID</span>
+                    <span class="value" id="confirmOrderId">—</span>
+                </div>
+                <div class="confirmed-detail-row">
+                    <span class="label">Total Paid</span>
+                    <span class="value amount">₹ <span id="confirmTotal">—</span></span>
+                </div>
+            </div>
+
+            <a href="/orderview" class="btn-orders">View My Orders</a>
+        </div>
+    </div>
+</div>
+<!-- ═══════════ END CONFIRMED ═══════════ -->
+
+
+<script>
+
+const token = localStorage.getItem("access_token");
+/* ── colour name → CSS (fallback for inline style if template filter unavailable) ── */
+function colorToCSS(name) {
+    if (!name) return "#ccc";
+    const map = {
+        red:"#E53935",blue:"#1E88E5",green:"#43A047",black:"#212121",
+        white:"#F5F5F5",grey:"#9E9E9E",gray:"#9E9E9E",yellow:"#FDD835",
+        orange:"#FB8C00",pink:"#E91E8C",purple:"#8E24AA",brown:"#6D4C41",
+        navy:"#1A237E",beige:"#D4A574",cream:"#FFFDE7",maroon:"#880E4F",
+        olive:"#827717",coral:"#FF7043",teal:"#00897B",lavender:"#CE93D8",
+        gold:"#FFD700",silver:"#B0BEC5",indigo:"#3949AB",violet:"#7B1FA2",
+        khaki:"#C8B560",mint:"#98FF98",peach:"#FFCBA4"
+    };
+    return map[name.toLowerCase()] || "#888";
+}
+
+// Apply color dots via JS as a fallback (in case color_to_css template filter is not set up)
+document.querySelectorAll('.color-dot[style*="color_to_css"]').forEach(dot => {
+    const colorName = dot.closest('.chip-color')
+        ?.querySelector('.chip-color-label')
+        ?.nextSibling?.textContent?.trim();
+    if (colorName) dot.style.background = colorToCSS(colorName);
+});
+
+/* ── COUPON ── */
+function validateCoupon() {
+    const input = document.querySelector('input[name="coupon_code"]');
+    const code  = input.value.trim();
+    if (!code) { alert("Enter a coupon code"); return; }
+
+    const bill = document.getElementById("totalAmount").innerText;
+
+    fetch(`/validate_coupon_api?code=${code}&bill=${bill}`,  {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value,
+        "Authorization": "Bearer " + token
+    },
+    body: JSON.stringify({
+        code: code,
+        bill: bill
+    })
+})
+        .then(r => r.json())
+        .then(data => {
+            if (data.valid) {
+                document.getElementById("totalAmount").innerText  = data.total;
+                document.getElementById("totalBillInput").value   = data.total;
+                input.classList.add("is-valid");
+                input.classList.remove("is-invalid");
+            } else {
+                input.classList.add("is-invalid");
+                input.classList.remove("is-valid");
+                alert(data.message);
+            }
+        });
+}
+
+/* ── PLACE ORDER ── */
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+
+    fetch("/order_api", {
+        method: "POST",
+        headers: { "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value, "Authorization": "Bearer " + token },
+        body: formData
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById("checkoutPage").classList.add("d-none");
+            document.getElementById("orderConfirmedPage").classList.remove("d-none");
+            document.getElementById("confirmOrderId").innerText = data.order_id;
+            document.getElementById("confirmTotal").innerText   = data.total;
+            window.scrollTo(0, 0);
+        } else {
+            alert(data.message || "Order failed");
+        }
+    })
+    .catch(() => alert("Server error"));
+});
+
+// resolve color names to hex on page load
+document.querySelectorAll('.color-dot[data-color]').forEach(dot => {
+    dot.style.background = colorToCSS(dot.dataset.color);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block body %}
+
+<style>
+:root {
+  --bg-main: #F8F6F3;
+  --bg-card: #FFFFFF;
+  --dark-bg: linear-gradient(135deg, #2C1810 0%, #4A2C1C 100%);
+  --accent: #D4A574;
+  --text-main: #2C1810;
+  --text-light: #8B7355;
+  --primary: #C17A4F;
+  --primary-dark: #8B5E3C;
+  --border: #E8DCC8;
+  --green: #2D7A4F;
+  --green-bg: #EAF5EE;
+  --red: #C0392B;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.page-wrapper { min-height: 100vh; padding-bottom: 80px; }
+
+.page-wrapper::before {
+  content: '';
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(212,165,116,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(139,94,60,0.06) 0%, transparent 50%);
+  pointer-events: none; z-index: 0;
+}
+
+.content-wrapper { position: relative; z-index: 1; max-width: 1500px; margin: 0 auto; padding: 0 24px; }
+
+/* ── Titles ── */
+.page-title {
+  font-size: 56px; font-weight: 300; letter-spacing: 4px;
+  text-align: center; margin: 56px 0 8px; color: var(--text-main);
+  animation: fadeInDown 0.9s ease;
+}
+.page-sub {
+  text-align: center; font-size: 14px; color: var(--text-light);
+  letter-spacing: 2px; margin-bottom: 52px; font-weight: 300;
+  animation: fadeIn 1s ease 0.3s both;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Layout ── */
+.layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1.7fr;
+  gap: 28px;
+  align-items: start;
+  animation: fadeIn 1s ease 0.4s both;
+}
+
+/* ── Info card ── */
+.info-card {
+  background: var(--dark-bg);
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.info-card::before {
+  content: '';
+  position: absolute; top: -40%; right: -30%;
+  width: 280px; height: 280px; border-radius: 50%;
+  background: rgba(212,165,116,0.12);
+  pointer-events: none;
+}
+
+.info-inner { position: relative; z-index: 1;padding: 55px 40px; }
+
+.avatar-wrap { display: flex; justify-content: center; margin-bottom: 28px; }
+
+.avatar {
+  border-radius: 50%;
+  background: rgba(212,165,116,0.2);
+  border: 2px solid rgba(212,165,116,0.5);
+  display: flex; align-items: center; justify-content: center;
+   font-weight: 300; color: var(--accent); letter-spacing: 1px;
+  width: 120px;
+  height: 120px;
+  font-size: 40px;
+}
+
+.contact-name  { font-size: 30px; font-weight: 300; color: #FFFFFF; letter-spacing: 2px; text-align: center; margin-bottom: 5px; }
+.contact-role  { font-size: 11px; color: rgba(212,165,116,0.7); letter-spacing: 2px; text-align: center; text-transform: uppercase; margin-bottom: 32px; }
+
+.info-divider  { border: none; border-top: 1px solid rgba(212,165,116,0.2); margin-bottom: 28px; }
+
+.info-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 22px; }
+.info-row:last-child { margin-bottom: 0; }
+
+.info-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(212,165,116,0.12);
+  border: 1px solid rgba(212,165,116,0.2);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.info-icon svg {
+  width: 17px; height: 17px;
+  stroke: var(--accent); fill: none; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+.info-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(212,165,116,0.65); margin-bottom: 3px;
+}
+.info-value { font-size: 15px; color: #FFFFFF; letter-spacing: 0.3px; }
+
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; }
+  .page-title { font-size: 38px; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+  .form-card { padding: 28px 20px; }
+  .info-inner { padding: 30px 22px; }
+}
+</style>
+
+<div class="page-wrapper">
+  <div class="content-wrapper">
+
+    <h1 class="page-title">Get in Touch</h1>
+    <p class="page-sub">We'd love to hear from you</p>
+
+    <div class="layout">
+
+      <!-- ── Contact info card ── -->
+      <div class="info-card">
+        <div class="info-inner">
+
+          <div class="avatar-wrap">
+            <div class="avatar">KP</div>
+          </div>
+
+          <div class="contact-name">Kreta Patel</div>
+          <div class="contact-role">Customer Support</div>
+          <hr class="info-divider">
+
+          <div class="info-row">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="info-label">Email</div>
+              <div class="info-value">krelearn211@patel.com</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.5 10.81 19.79 19.79 0 01.44 2.18 2 2 0 012.42 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="info-label">Phone</div>
+              <div class="info-value">+91 99008877</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="info-label">Working hours</div>
+              <div class="info-value">Mon – Sat, 10am – 6pm</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="info-label">Location</div>
+              <div class="info-value">Ahmedabad, Gujarat</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      
+
+    </div>
+  </div>
+</div>
+
+
+{% endblock body %}

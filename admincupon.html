@@ -1,0 +1,604 @@
+{% extends "adminbase.html" %}
+{% load static %}
+
+{% block title %}Coupons | Admin{% endblock %}
+
+{% block body %}
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sidebar-w:240px;--bg:#0f0f13;--surface:#18181f;--surface2:#1e1e27;--surface3:#242430;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --accent:#7c6af7;--accent-soft:rgba(124,106,247,0.15);
+  --text:#f0eff8;--muted:#8884a0;--muted2:#5f5c75;
+  --success:#22c988;--warning:#f5a623;--danger:#f25c5c;--info:#4badf7;
+  --radius:12px;--radius-sm:8px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── TOPBAR ── */
+.topbar{height:64px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 32px;gap:16px;position:sticky;top:0;z-index:50}
+.topbar-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;flex:1;letter-spacing:-0.3px}
+.topbar-title span{color:var(--muted);font-weight:700;font-size:14px;margin-left:10px}
+
+/* ── PAGE WRAP ── */
+.page-wrap{padding:28px 32px}
+
+/* ── TOOLBAR ── */
+.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.toolbar-left{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 14px;min-width:260px}
+.search-box input{background:none;border:none;outline:none;color:var(--text);font-size:13px;width:100%;font-family:'DM Sans',sans-serif}
+.search-box input::placeholder{color:var(--muted)}
+select.filter-sel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 14px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;cursor:pointer;transition:border-color .15s}
+select.filter-sel:focus{border-color:var(--accent)}
+
+/* ── BUTTONS ── */
+.btn{padding:9px 18px;border-radius:var(--radius-sm);font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all .15s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#6a58e8;border-color:#6a58e8;color:#fff}
+.btn-sm{padding:5px 11px;font-size:11px;border-radius:6px}
+.btn-danger{color:var(--danger);border-color:rgba(242,92,92,.3)}
+.btn-danger:hover{background:rgba(242,92,92,.1);border-color:var(--danger)}
+.btn-edit{color:var(--info);border-color:rgba(75,173,247,.3)}
+.btn-edit:hover{background:rgba(75,173,247,.1);border-color:var(--info)}
+
+/* ── STATS ROW ── */
+.stats-row{display:flex;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.stat-pill{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 20px;display:flex;align-items:center;gap:12px;min-width:150px}
+.stat-pill-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.stat-pill-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;line-height:1}
+.stat-pill-label{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ── TABLE ── */
+.table-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.table-card table{width:100%;border-collapse:collapse}
+.table-card th{text-align:left;font-size:10px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;padding:11px 16px;border-bottom:1px solid var(--border);background:var(--surface2);white-space:nowrap}
+.table-card td{padding:12px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle}
+.table-card tr:last-child td{border-bottom:none}
+.table-card tr:hover td{background:rgba(255,255,255,0.015)}
+
+/* ── COUPON CODE BADGE ── */
+.code-badge{display:inline-flex;align-items:center;gap:7px;background:var(--surface2);border:1px dashed rgba(124,106,247,0.4);border-radius:6px;padding:5px 10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:1px;cursor:pointer;transition:all .15s}
+.code-badge:hover{border-color:var(--accent);background:var(--accent-soft)}
+.copy-icon{opacity:.5;font-size:11px}
+
+/* ── CHIPS ── */
+.chip{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.chip-purple{background:var(--accent-soft);color:var(--accent)}
+.chip-success{background:rgba(34,201,136,.15);color:var(--success)}
+.chip-danger{background:rgba(242,92,92,.15);color:var(--danger)}
+.chip-warning{background:rgba(245,166,35,.15);color:var(--warning)}
+.chip-muted{background:rgba(255,255,255,.06);color:var(--muted)}
+
+/* ── TOGGLE ── */
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle{position:relative;width:36px;height:20px;cursor:pointer}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{width:36px;height:20px;background:rgba(255,255,255,.1);border-radius:20px;transition:background .2s;display:block}
+.toggle input:checked + .toggle-track{background:var(--success)}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:14px;height:14px;background:#fff;border-radius:50%;transition:transform .2s;pointer-events:none}
+.toggle input:checked ~ .toggle-thumb{transform:translateX(16px)}
+
+/* ── LOADING / EMPTY ── */
+.state-box{padding:48px;text-align:center;color:var(--muted);font-size:14px}
+.state-box .icon{font-size:36px;margin-bottom:12px;opacity:.4}
+.loading-row td{padding:32px;text-align:center;color:var(--muted)}
+.spinner{width:24px;height:24px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── PAGINATION ── */
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--border)}
+.pagination-info{font-size:12px;color:var(--muted)}
+.pagination-btns{display:flex;gap:6px}
+.pg-btn{width:32px;height:32px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.pg-btn:hover,.pg-btn.active{border-color:var(--accent);color:var(--accent)}
+.pg-btn:disabled{opacity:.3;cursor:not-allowed}
+
+/* ── MODAL ── */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-backdrop.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:16px;width:480px;max-width:95vw;transform:translateY(20px);transition:transform .2s}
+.modal-backdrop.open .modal{transform:translateY(0)}
+.modal-head{padding:22px 24px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-head h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.modal-close{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .15s}
+.modal-close:hover{color:var(--text);border-color:var(--border2)}
+.modal-body{padding:22px 24px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+
+/* ── FORM ── */
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fg label{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.fg input,.fg select{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 13px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .15s;width:100%}
+.fg input:focus,.fg select:focus{border-color:var(--accent)}
+.fg input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(0.6);cursor:pointer}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.toggle-fg{display:flex;align-items:center;gap:12px;padding:10px 0}
+.toggle-fg label{font-size:13px;color:var(--text);cursor:pointer}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:12px 18px;font-size:13px;z-index:400;transform:translateY(20px);opacity:0;transition:all .25s;display:flex;align-items:center;gap:10px;max-width:320px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-left:3px solid var(--success)}
+.toast.error{border-left:3px solid var(--danger)}
+
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+</style>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-title">Coupons <span id="total-label"></span></div>
+  <button class="btn btn-primary" onclick="openAddModal()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Add Coupon
+  </button>
+</header>
+
+<!-- PAGE -->
+<div class="page-wrap">
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-pill">
+      <div class="stat-pill-icon" style="background:var(--accent-soft);color:var(--accent)">🎟️</div>
+      <div><div class="stat-pill-val" id="s-total">—</div><div class="stat-pill-label">Total Coupons</div></div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-pill-icon" style="background:rgba(34,201,136,.15);color:var(--success)">✅</div>
+      <div><div class="stat-pill-val" id="s-active">—</div><div class="stat-pill-label">Active</div></div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-pill-icon" style="background:rgba(242,92,92,.15);color:var(--danger)">🚫</div>
+      <div><div class="stat-pill-val" id="s-inactive">—</div><div class="stat-pill-label">Inactive</div></div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-pill-icon" style="background:rgba(245,166,35,.15);color:var(--warning)">⏰</div>
+      <div><div class="stat-pill-val" id="s-expired">—</div><div class="stat-pill-label">Expired</div></div>
+    </div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8884a0" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="Search coupon code…" oninput="filterTable()">
+      </div>
+      <select class="filter-sel" id="status-filter" onchange="filterTable()">
+        <option value="">All Status</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+        <option value="expired">Expired</option>
+      </select>
+    </div>
+    <div style="font-size:12px;color:var(--muted)" id="filter-count"></div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:36px">#</th>
+          <th>Coupon Code</th>
+          <th>Discount</th>
+          <th>Valid From</th>
+          <th>Valid To</th>
+          <th>Status</th>
+          <th>Active</th>
+          <th style="width:140px">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="coupon-tbody">
+        <tr class="loading-row"><td colspan="8"><div class="spinner"></div><div>Loading coupons…</div></td></tr>
+      </tbody>
+    </table>
+    <div class="pagination" id="pagination" style="display:none">
+      <div class="pagination-info" id="pg-info"></div>
+      <div class="pagination-btns" id="pg-btns"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ADD / EDIT MODAL ── -->
+<div class="modal-backdrop" id="coupon-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modal-title">Add Coupon</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="f-cid">
+      <div class="fg">
+        <label>Coupon Code *</label>
+        <input type="text" id="f-code" placeholder="e.g. SAVE20, FLAT50" style="text-transform:uppercase">
+      </div>
+      <div class="fg">
+        <label>Discount Percentage *</label>
+        <input type="number" id="f-discount" placeholder="e.g. 10, 25, 50" min="1" max="100">
+      </div>
+      <div class="form-grid">
+        <div class="fg">
+          <label>Valid From *</label>
+          <input type="date" id="f-from">
+        </div>
+        <div class="fg">
+          <label>Valid To *</label>
+          <input type="date" id="f-to">
+        </div>
+      </div>
+      <div class="toggle-fg">
+        <label class="toggle">
+          <input type="checkbox" id="f-active" checked>
+          <span class="toggle-track"></span>
+          <span class="toggle-thumb"></span>
+        </label>
+        <label for="f-active" style="font-size:13px;color:var(--text);cursor:pointer">Active (coupon is usable)</label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="modal-save-btn" onclick="saveCoupon()">Add Coupon</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DELETE CONFIRM MODAL ── -->
+<div class="modal-backdrop" id="delete-modal">
+  <div class="modal" style="width:420px">
+    <div class="modal-head">
+      <h3>Delete Coupon</h3>
+      <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:14px;line-height:1.6;color:var(--muted)">Are you sure you want to delete coupon <strong id="delete-code" style="color:var(--accent);font-family:'DM Sans',sans-serif;letter-spacing:1px"></strong>? This action cannot be undone.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeDeleteModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const token = localStorage.getItem("admin_access_token");
+const API = '/admincupon/';  //update to your actual endpoint
+const PAGE_SIZE = 15;
+
+let allCoupons = [];
+let filteredCoupons = [];
+let currentPage = 1;
+let deleteCid = null;
+let editMode = false;
+
+// ── INIT ──
+(async function init() {
+  await loadCoupons();
+})();
+
+// ── LOAD ──
+async function loadCoupons() {
+  showTableLoading();
+  try {
+    const res = await fetch("/admincupon/", {
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    allCoupons = data.cupons || [];
+
+    const today = new Date(); today.setHours(0,0,0,0);
+    const active   = allCoupons.filter(c => c.active && new Date(c.valid_to) >= today).length;
+    const inactive = allCoupons.filter(c => !c.active).length;
+    const expired  = allCoupons.filter(c => c.active && new Date(c.valid_to) < today).length;
+
+    document.getElementById('s-total').textContent   = allCoupons.length;
+    document.getElementById('s-active').textContent  = active;
+    document.getElementById('s-inactive').textContent = inactive;
+    document.getElementById('s-expired').textContent  = expired;
+    document.getElementById('total-label').textContent = `(${allCoupons.length})`;
+
+    filterTable();
+  } catch(e) {
+    document.getElementById('coupon-tbody').innerHTML =
+      `<tr><td colspan="8" style="padding:32px;text-align:center;color:var(--danger)">Failed to load: ${e.message}</td></tr>`;
+  }
+}
+
+// ── FILTER ──
+function filterTable() {
+  const q      = document.getElementById('search-input').value.toLowerCase();
+  const status = document.getElementById('status-filter').value;
+  const today  = new Date(); today.setHours(0,0,0,0);
+
+  filteredCoupons = allCoupons.filter(c => {
+    const matchQ = !q || (c.cupon_code || '').toLowerCase().includes(q);
+    let matchStatus = true;
+    if (status === 'active')   matchStatus = c.active && new Date(c.valid_to) >= today;
+    if (status === 'inactive') matchStatus = !c.active;
+    if (status === 'expired')  matchStatus = c.active && new Date(c.valid_to) < today;
+    return matchQ && matchStatus;
+  });
+
+  document.getElementById('filter-count').textContent =
+    filteredCoupons.length !== allCoupons.length
+      ? `Showing ${filteredCoupons.length} of ${allCoupons.length}` : '';
+  currentPage = 1;
+  renderTable();
+}
+
+// ── STATUS HELPERS ──
+function getStatus(c) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  if (!c.active) return { label: 'Inactive', cls: 'chip-danger' };
+  if (new Date(c.valid_to) < today) return { label: 'Expired', cls: 'chip-warning' };
+  return { label: 'Active', cls: 'chip-success' };
+}
+
+function fmtDate(d) {
+  if (!d) return '—';
+  const dt = new Date(d);
+  return dt.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+// ── RENDER ──
+function renderTable() {
+  const tbody = document.getElementById('coupon-tbody');
+  const total = filteredCoupons.length;
+  const totalPages = Math.ceil(total / PAGE_SIZE);
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const slice = filteredCoupons.slice(start, start + PAGE_SIZE);
+
+  if (!total) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="state-box"><div class="icon">🎟️</div>No coupons found.</div></td></tr>`;
+    document.getElementById('pagination').style.display = 'none';
+    return;
+  }
+
+  tbody.innerHTML = slice.map((c, i) => {
+    const st = getStatus(c);
+    const today = new Date(); today.setHours(0,0,0,0);
+    const validTo = new Date(c.valid_to);
+    const daysLeft = Math.ceil((validTo - today) / (1000*60*60*24));
+    const daysInfo = c.active && daysLeft >= 0 && daysLeft <= 7
+      ? `<span style="font-size:10px;color:var(--warning);margin-left:6px">${daysLeft}d left</span>` : '';
+
+    return `
+    <tr>
+      <td style="color:var(--muted);font-size:11px">${start + i + 1}</td>
+      <td>
+        <span class="code-badge" onclick="copyCode('${escAttr(c.cupon_code)}')">
+          ${escHtml(c.cupon_code)}
+          <span class="copy-icon">⎘</span>
+        </span>
+      </td>
+      <td>
+        <span style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--accent)">${c.discount_percentage}%</span>
+        <span style="font-size:11px;color:var(--muted);margin-left:4px">off</span>
+      </td>
+      <td style="color:var(--muted);font-size:12px">${fmtDate(c.valid_from)}</td>
+      <td style="font-size:12px">${fmtDate(c.valid_to)}${daysInfo}</td>
+      <td><span class="chip ${st.cls}">${st.label}</span></td>
+      <td>
+        <label class="toggle" onclick="toggleActive(event, ${c.cupon_id}, ${c.active})">
+          <input type="checkbox" ${c.active ? 'checked' : ''} readonly>
+          <span class="toggle-track"></span>
+          <span class="toggle-thumb"></span>
+        </label>
+      </td>
+      <td>
+        <div style="display:flex;gap:6px">
+         
+          <button class="btn btn-sm btn-danger" data-action="delete" data-cid="${c.cupon_id}" data-code="${escAttr(c.cupon_code)}">🗑 Del</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  // pagination
+  const pgEl = document.getElementById('pagination');
+  if (totalPages <= 1) { pgEl.style.display = 'none'; return; }
+  pgEl.style.display = 'flex';
+  document.getElementById('pg-info').textContent = `Showing ${start+1}–${Math.min(start+PAGE_SIZE, total)} of ${total}`;
+
+  let btns = `<button class="pg-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+  for (let p = 1; p <= totalPages; p++) {
+    if (totalPages > 7 && Math.abs(p - currentPage) > 2 && p !== 1 && p !== totalPages) {
+      if (p === 2 || p === totalPages - 1) btns += `<span style="padding:0 4px;color:var(--muted)">…</span>`;
+      continue;
+    }
+    btns += `<button class="pg-btn ${p===currentPage?'active':''}" onclick="goPage(${p})">${p}</button>`;
+  }
+  btns += `<button class="pg-btn" onclick="goPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>›</button>`;
+  document.getElementById('pg-btns').innerHTML = btns;
+}
+
+// delegated clicks
+document.getElementById('coupon-tbody').addEventListener('click', function(e) {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  if (btn.dataset.action === 'edit')   openEditModal(btn.dataset.cid);
+  if (btn.dataset.action === 'delete') openDeleteModal(btn.dataset.cid, btn.dataset.code);
+});
+
+function goPage(p) { currentPage = p; renderTable(); window.scrollTo(0,0); }
+function showTableLoading() {
+  document.getElementById('coupon-tbody').innerHTML =
+    `<tr class="loading-row"><td colspan="8"><div class="spinner"></div><div>Loading coupons…</div></td></tr>`;
+}
+
+// ── COPY CODE ──
+function copyCode(code) {
+  navigator.clipboard.writeText(code).then(() => showToast(`Copied: ${code}`, 'success'));
+}
+
+// ── TOGGLE ACTIVE (quick) ──
+async function toggleActive(e, cid, currentActive) {
+  e.preventDefault();
+  const newActive = !currentActive;
+  try {
+    const res = await fetch(`/admincupon/?cid=${cid}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') ,"Authorization": "Bearer " + token },
+      body: JSON.stringify({ active: newActive })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    showToast(`Coupon ${newActive ? 'activated' : 'deactivated'}.`, 'success');
+    loadCoupons();
+  } catch(err) {
+    showToast('Update failed: ' + err.message, 'error');
+  }
+}
+
+// ── ADD MODAL ──
+function openAddModal() {
+  editMode = false;
+  document.getElementById('modal-title').textContent = 'Add Coupon';
+  document.getElementById('modal-save-btn').textContent = 'Add Coupon';
+  clearForm();
+  document.getElementById('coupon-modal').classList.add('open');
+  setTimeout(() => document.getElementById('f-code').focus(), 150);
+}
+
+// ── EDIT MODAL ──
+function openEditModal(cid) {
+  const c = allCoupons.find(x => String(x.cid) === String(cid));
+  if (!c) return;
+  editMode = true;
+  document.getElementById('modal-title').textContent = 'Edit Coupon';
+  document.getElementById('modal-save-btn').textContent = 'Save Changes';
+  document.getElementById('f-cid').value = c.cid;
+  document.getElementById('f-code').value = c.cupon_code;
+  document.getElementById('f-discount').value = c.discount_percentage;
+  document.getElementById('f-from').value = c.valid_from ? c.valid_from.split('T')[0] : '';
+  document.getElementById('f-to').value   = c.valid_to   ? c.valid_to.split('T')[0]   : '';
+  document.getElementById('f-active').checked = c.active;
+  document.getElementById('coupon-modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('coupon-modal').classList.remove('open'); }
+
+function clearForm() {
+  document.getElementById('f-cid').value = '';
+  document.getElementById('f-code').value = '';
+  document.getElementById('f-discount').value = '';
+  document.getElementById('f-from').value = '';
+  document.getElementById('f-to').value = '';
+  document.getElementById('f-active').checked = true;
+}
+
+// ── SAVE ──
+async function saveCoupon() {
+  const code     = document.getElementById('f-code').value.trim().toUpperCase();
+  const discount = document.getElementById('f-discount').value;
+  const from     = document.getElementById('f-from').value;
+  const to       = document.getElementById('f-to').value;
+  const active   = document.getElementById('f-active').checked;
+  const cid      = document.getElementById('f-cid').value;
+
+  if (!code || !discount || !from || !to) {
+    showToast('Please fill all required fields.', 'error'); return;
+  }
+  if (Number(discount) < 1 || Number(discount) > 100) {
+    showToast('Discount must be between 1 and 100.', 'error'); return;
+  }
+  if (new Date(to) < new Date(from)) {
+    showToast('"Valid To" must be after "Valid From".', 'error'); return;
+  }
+
+  const payload = {
+    cupon_code: code,
+    discount_percentage: Number(discount),
+    valid_from: from,
+    valid_to: to,
+    active
+  };
+
+  const url    = editMode ? `/admincupon/?cid=${cid}` : `/admincupon/`;
+  const method = editMode ? 'PATCH' : 'POST';
+
+  try {
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken'),"Authorization": "Bearer " + token  },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) { const err = await res.json(); throw new Error(err.error || JSON.stringify(err)); }
+    showToast(editMode ? 'Coupon updated!' : 'Coupon added!', 'success');
+    closeModal();
+    loadCoupons();
+  } catch(e) {
+    showToast('Error: ' + e.message, 'error');
+  }
+}
+
+// ── DELETE ──
+function openDeleteModal(cid, code) {
+  deleteCid = cid;
+  document.getElementById('delete-code').textContent = code;
+  document.getElementById('delete-modal').classList.add('open');
+}
+function closeDeleteModal() {
+  document.getElementById('delete-modal').classList.remove('open');
+  deleteCid = null;
+}
+
+async function confirmDelete() {
+  if (!deleteCid) return;
+  try {
+    const res = await fetch(`${API}?cid=${deleteCid}`, {
+      method: 'DELETE',
+      headers: { 'X-CSRFToken': getCookie('csrftoken') ,"Authorization": "Bearer " + token }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    showToast('Coupon deleted.', 'success');
+    closeDeleteModal();
+    loadCoupons();
+  } catch(e) {
+    showToast('Delete failed: ' + e.message, 'error');
+  }
+}
+
+// ── TOAST ──
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ── UTILS ──
+function getCookie(name) {
+  const v = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
+  return v ? v[2] : '';
+}
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function escAttr(s) {
+  return String(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// auto-uppercase coupon code input
+document.getElementById('f-code').addEventListener('input', function(){ this.value = this.value.toUpperCase(); });
+
+// backdrop + escape
+document.getElementById('coupon-modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+document.getElementById('delete-modal').addEventListener('click', function(e){ if(e.target===this) closeDeleteModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeDeleteModal(); }
+  if (e.key === 'Enter' && document.getElementById('coupon-modal').classList.contains('open')) saveCoupon();
+});
+</script>
+
+{% endblock %}

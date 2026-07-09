@@ -1,0 +1,668 @@
+{% extends "adminbase.html" %}
+{% load static %}
+
+{% block title %}Orders | Admin{% endblock %}
+
+{% block body %}
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0f13;--surface:#18181f;--surface2:#1e1e27;--surface3:#242430;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --accent:#7c6af7;--accent-soft:rgba(124,106,247,0.15);
+  --text:#f0eff8;--muted:#8884a0;--muted2:#5f5c75;
+  --success:#22c988;--warning:#f5a623;--danger:#f25c5c;--info:#4badf7;
+  --radius:12px;--radius-sm:8px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* TOPBAR */
+.topbar{height:64px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 32px;gap:16px;position:sticky;top:0;z-index:50}
+.topbar-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;flex:1;letter-spacing:-0.3px}
+.topbar-title span{color:var(--muted);font-weight:700;font-size:14px;margin-left:10px}
+
+/* PAGE */
+.page-wrap{padding:28px 32px;max-width:1500px}
+
+/* STATS */
+.stats-row{display:flex;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.stat-pill{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 20px;display:flex;align-items:center;gap:12px;flex:1;min-width:130px}
+.stat-pill-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.stat-pill-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;line-height:1}
+.stat-pill-label{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 14px;min-width:220px;flex:1}
+.search-box input{background:none;border:none;outline:none;color:var(--text);font-size:13px;width:100%;font-family:'DM Sans',sans-serif}
+.search-box input::placeholder{color:var(--muted)}
+select.filter-sel,input.filter-date{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 14px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;cursor:pointer;transition:border-color .15s}
+select.filter-sel:focus,input.filter-date:focus{border-color:var(--accent)}
+input.filter-date{color:var(--muted)}
+input.filter-date::-webkit-calendar-picker-indicator{filter:invert(0.5)}
+.reset-link{font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap;text-decoration:underline}
+.reset-link:hover{color:var(--accent)}
+.filter-count{font-size:12px;color:var(--muted);margin-left:auto}
+
+/* BUTTONS */
+.btn{padding:9px 18px;border-radius:var(--radius-sm);font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all .15s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#6a58e8;border-color:#6a58e8;color:#fff}
+.btn-sm{padding:5px 10px;font-size:11px;border-radius:6px}
+.btn-success{color:var(--success);border-color:rgba(34,201,136,.3)}
+.btn-success:hover{background:rgba(34,201,136,.1);border-color:var(--success)}
+.btn-warning{color:var(--warning);border-color:rgba(245,166,35,.3)}
+.btn-warning:hover{background:rgba(245,166,35,.1);border-color:var(--warning)}
+
+/* TABLE */
+.table-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.table-card table{width:100%;border-collapse:collapse}
+.table-card th{text-align:left;font-size:10px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;padding:11px 16px;border-bottom:1px solid var(--border);background:var(--surface2);white-space:nowrap;cursor:pointer;user-select:none}
+.table-card th:hover{color:var(--text)}
+.table-card th.sort-asc::after{content:" ↑";color:var(--accent)}
+.table-card th.sort-desc::after{content:" ↓";color:var(--accent)}
+.table-card td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle}
+.table-card tr:last-child td{border-bottom:none}
+.table-card tbody tr:hover td{background:rgba(255,255,255,0.018);cursor:pointer}
+
+/* CHIPS */
+.chip{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.chip-purple{background:var(--accent-soft);color:var(--accent)}
+.chip-success{background:rgba(34,201,136,.15);color:var(--success)}
+.chip-warning{background:rgba(245,166,35,.15);color:var(--warning)}
+.chip-danger{background:rgba(242,92,92,.15);color:var(--danger)}
+.chip-info{background:rgba(75,173,247,.15);color:var(--info)}
+.chip-muted{background:rgba(255,255,255,.06);color:var(--muted)}
+
+/* LOADING */
+.loading-row td{padding:32px;text-align:center;color:var(--muted)}
+.spinner{width:24px;height:24px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.state-box{padding:48px;text-align:center;color:var(--muted);font-size:14px}
+.state-box .icon{font-size:36px;margin-bottom:12px;opacity:.4}
+
+/* PAGINATION */
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--border)}
+.pagination-info{font-size:12px;color:var(--muted)}
+.pagination-btns{display:flex;gap:6px}
+.pg-btn{width:32px;height:32px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.pg-btn:hover,.pg-btn.active{border-color:var(--accent);color:var(--accent)}
+.pg-btn:disabled{opacity:.3;cursor:not-allowed}
+
+/* DRAWER */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:flex;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-backdrop.open{opacity:1;pointer-events:all}
+.drawer{width:500px;max-width:96vw;height:100%;background:var(--surface);border-left:1px solid var(--border2);overflow-y:auto;transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.drawer-backdrop.open .drawer{transform:translateX(0)}
+.drawer-head{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surface);z-index:1;flex-shrink:0}
+.drawer-head h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.drawer-close{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .15s}
+.drawer-close:hover{color:var(--text);border-color:var(--border2)}
+.drawer-body{padding:22px 24px;flex:1;overflow-y:auto}
+.drawer-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;flex-shrink:0;background:var(--surface)}
+
+/* DETAIL SECTIONS */
+.section-label{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;margin-bottom:12px;margin-top:22px}
+.section-label:first-child{margin-top:0}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:4px}
+.detail-field{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 13px}
+.detail-field label{font-size:10px;color:var(--muted2);text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:3px}
+.detail-field .val{font-size:13px;color:var(--text)}
+.detail-field.span2{grid-column:1/-1}
+
+/* ORDER ITEMS */
+.items-list{display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
+.item-row{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px;display:flex;align-items:center;gap:12px}
+.item-num{width:22px;height:22px;border-radius:5px;background:var(--surface3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);flex-shrink:0}
+.item-info{flex:1}
+.item-name{font-size:13px;font-weight:500;margin-bottom:2px}
+.item-meta{font-size:11px;color:var(--muted)}
+.item-sub{font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap}
+
+/* FORM */
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.fg label{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.fg select{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 13px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .15s;width:100%}
+.fg select:focus{border-color:var(--accent)}
+.divider{height:1px;background:var(--border);margin:18px 0}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:12px 18px;font-size:13px;z-index:400;transform:translateY(20px);opacity:0;transition:all .25s;display:flex;align-items:center;gap:10px;max-width:320px;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-left:3px solid var(--success)}
+.toast.error{border-left:3px solid var(--danger)}
+
+.addr-short{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+
+@media(max-width:768px){.page-wrap{padding:16px}.topbar{padding:0 16px}.detail-grid{grid-template-columns:1fr}}
+
+
+</style>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-title">Orders <span id="total-label"></span></div>
+  <button class="btn" onclick="loadOrders()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+    Refresh
+  </button>
+</header>
+
+<div class="page-wrap">
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-pill">
+      <div class="stat-pill-icon" style="background:var(--accent-soft);color:var(--accent)">🛒</div>
+      <div><div class="stat-pill-val" id="s-total">—</div><div class="stat-pill-label">Total Orders</div></div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-pill-icon" style="background:rgba(245,166,35,.15);color:var(--warning)">⏳</div>
+      <div><div class="stat-pill-val" id="s-pending">—</div><div class="stat-pill-label">Pending</div></div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-pill-icon" style="background:rgba(75,173,247,.15);color:var(--info)">🚚</div>
+      <div><div class="stat-pill-val" id="s-shipped">—</div><div class="stat-pill-label">Shipped</div></div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-pill-icon" style="background:rgba(34,201,136,.15);color:var(--success)">✅</div>
+      <div><div class="stat-pill-val" id="s-completed">—</div><div class="stat-pill-label">Completed</div></div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-pill-icon" style="background:rgba(34,201,136,.12);color:var(--success)">💳</div>
+      <div><div class="stat-pill-val" id="s-paid">—</div><div class="stat-pill-label">Paid</div></div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-pill-icon" style="background:var(--accent-soft);color:var(--accent)">💰</div>
+      <div><div class="stat-pill-val" id="s-revenue">—</div><div class="stat-pill-label">Revenue</div></div>
+    </div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <select class="filter-sel" id="status-filter" onchange="applyFilters()">
+      <option value="">All Statuses</option>
+      <option value="pending">Pending</option>
+      <option value="processing">Processing</option>
+      <option value="shipped">Shipped</option>
+      <option value="completed">Completed</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+    <select class="filter-sel" id="payment-filter" onchange="applyFilters()">
+      <option value="">All Payments</option>
+      <option value="pending">Payment Pending</option>
+      <option value="paid">Paid</option>
+      <option value="failed">Failed</option>
+      <option value="refunded">Refunded</option>
+    </select>
+    <input type="date" class="filter-date" id="date-from" onchange="applyFilters()" title="From date">
+    <input type="date" class="filter-date" id="date-to" onchange="applyFilters()" title="To date">
+    <span class="reset-link" id="reset-btn" onclick="resetFilters()" style="display:none">✕ Reset</span>
+    <span class="filter-count" id="filter-count"></span>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:36px">#</th>
+          <th data-sort="orderid" onclick="sortBy(this)">Order ID</th>
+          <th data-sort="userid" onclick="sortBy(this)">User</th>
+          <th data-sort="order_date" onclick="sortBy(this)">Date</th>
+          <th data-sort="total_bill" onclick="sortBy(this)">Total Bill</th>
+          <th data-sort="order_status" onclick="sortBy(this)">Status</th>
+          <th data-sort="order_payment" onclick="sortBy(this)">Payment</th>
+          <th>Delivery Date</th>
+          <th>Address</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="order-tbody">
+        <tr class="loading-row"><td colspan="10"><div class="spinner"></div><div>Loading orders…</div></td></tr>
+      </tbody>
+    </table>
+    <div class="pagination" id="pagination" style="display:none">
+      <div class="pagination-info" id="pg-info"></div>
+      <div class="pagination-btns" id="pg-btns"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER -->
+<div class="drawer-backdrop" id="order-drawer">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h3 id="drawer-title">Order Details</h3>
+      <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="drawer-body">
+
+      <div class="section-label">Order Info</div>
+      <div class="detail-grid">
+        <div class="detail-field"><label>Order ID</label><div class="val" id="d-orderid">—</div></div>
+        <div class="detail-field"><label>Order Date</label><div class="val" id="d-date">—</div></div>
+        <div class="detail-field"><label>User ID</label><div class="val" id="d-userid">—</div></div>
+        <div class="detail-field"><label>Coupon Code</label><div class="val" id="d-coupon">—</div></div>
+        <div class="detail-field"><label>Total Bill</label><div class="val" id="d-bill" style="font-weight:700;color:var(--accent)">—</div></div>
+        <div class="detail-field"><label>Delivery Date</label><div class="val" id="d-delivdate">—</div></div>
+        <div class="detail-field"><label>Delivery Distance</label><div class="val" id="d-distance">—</div></div>
+        <div class="detail-field"><label>Pincode</label><div class="val" id="d-pincode">—</div></div>
+        <div class="detail-field span2"><label>Delivery Address</label><div class="val" id="d-address">—</div></div>
+      </div>
+
+      <div class="section-label" id="items-label">Order Items</div>
+      <div class="items-list" id="d-items-list"></div>
+
+      <div class="divider"></div>
+
+      <div class="section-label">Update Order</div>
+      <input type="hidden" id="d-oid">
+      <div class="fg">
+        <label>Order Status</label>
+        <select id="d-status">
+          <option value="pending">Pending</option>
+          <option value="processing">Processing</option>
+          <option value="shipped">Shipped</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Payment Status</label>
+        <select id="d-payment">
+          <option value="pending">Pending</option>
+          <option value="paid">Paid</option>
+          <option value="failed">Failed</option>
+          <option value="refunded">Refunded</option>
+        </select>
+      </div>
+
+    </div>
+    <div class="drawer-footer">
+      <button class="btn" onclick="closeDrawer()">Cancel</button>
+      <button class="btn btn-primary" id="save-btn" onclick="saveUpdate()" type="button">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Save Changes
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const token = localStorage.getItem("admin_access_token");
+const PAGE_SIZE = 15;
+let allOrders = [];
+let allItems  = [];   
+let filtered  = [];
+let currentPage = 1;
+let sortKey = 'orderid';
+let sortDir = 'desc';
+
+(async () => { await loadOrders(); })();
+
+// ── LOAD ──
+async function loadOrders() {
+  showLoading();
+  try {
+    const res = await fetch('/orders/', {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+
+    
+    allOrders = data.orders      || [];
+    allItems  = data.order_items || [];
+
+    updateStats(allOrders);
+    document.getElementById('total-label').textContent = `(${allOrders.length})`;
+    applyFilters();
+  } catch(e) {
+    document.getElementById('order-tbody').innerHTML =
+      `<tr><td colspan="10" style="padding:32px;text-align:center;color:var(--danger)">Failed to load: ${e.message}</td></tr>`;
+  }
+}
+
+// ── STATS ──
+function updateStats(orders) {
+  const lc = s => (s||'').toLowerCase();
+  document.getElementById('s-total').textContent     = orders.length;
+  document.getElementById('s-pending').textContent   = orders.filter(o => lc(o.order_status) === 'pending').length;
+  document.getElementById('s-shipped').textContent   = orders.filter(o => lc(o.order_status) === 'shipped').length;
+  document.getElementById('s-completed').textContent = orders.filter(o => lc(o.order_status) === 'completed').length;
+  document.getElementById('s-paid').textContent      = orders.filter(o => lc(o.order_payment) === 'paid').length;
+  const rev = orders.filter(o => lc(o.order_payment) === 'paid')
+                    .reduce((sum, o) => sum + (parseInt(o.total_bill) || 0), 0);
+  document.getElementById('s-revenue').textContent = '₹' + rev.toLocaleString('en-IN');
+}
+
+// ── FILTERS ──
+function applyFilters() {
+ // const q       = document.getElementById('search-input').value.toLowerCase().trim();
+  const status  = document.getElementById('status-filter').value.toLowerCase();
+  const payment = document.getElementById('payment-filter').value.toLowerCase();
+  const from    = document.getElementById('date-from').value;
+  const to      = document.getElementById('date-to').value;
+
+  const any =  status || payment || from || to;
+  document.getElementById('reset-btn').style.display = any ? 'inline' : 'none';
+
+  filtered = allOrders.filter(o => {
+    // Search: orderid, order_address, order_city, order_state, order_pincode
+    //const matchQ = !q ||
+    //  String(o.orderid).includes(q) ||
+    //  (o.order_address ||'').toLowerCase().includes(q) ||
+    //  (o.order_city    ||'').toLowerCase().includes(q) ||
+    //  (o.order_state   ||'').toLowerCase().includes(q) ||
+    //  String(o.order_pincode||'').includes(q);
+
+    const matchS = !status  || (o.order_status ||'').toLowerCase() === status;
+    const matchP = !payment || (o.order_payment||'').toLowerCase() === payment;
+
+    let matchD = true;
+    if (from || to) {
+      const d = new Date(o.order_date);
+      if (from && d < new Date(from)) matchD = false;
+      if (to   && d > new Date(to))   matchD = false;
+    }
+    return  matchS && matchP && matchD;
+  });
+
+  // sort
+  filtered.sort((a, b) => {
+    let av = a[sortKey] ?? '', bv = b[sortKey] ?? '';
+    const isNum = !isNaN(parseFloat(av)) && !isNaN(parseFloat(bv));
+    if (isNum) { av = parseFloat(av); bv = parseFloat(bv); }
+    else       { av = String(av).toLowerCase(); bv = String(bv).toLowerCase(); }
+    return sortDir === 'asc' ? (av > bv ? 1 : -1) : (av < bv ? 1 : -1);
+  });
+
+  document.getElementById('filter-count').textContent =
+    filtered.length !== allOrders.length ? `${filtered.length} of ${allOrders.length} orders` : '';
+
+  currentPage = 1;
+  renderTable();
+}
+
+function resetFilters() {
+  ['date-from','date-to'].forEach(id => document.getElementById(id).value = '');
+  ['status-filter','payment-filter'].forEach(id => document.getElementById(id).selectedIndex = 0);
+  applyFilters();
+}
+
+// ── SORT ──
+function sortBy(th) {
+  const key = th.dataset.sort; if (!key) return;
+  sortDir = sortKey === key ? (sortDir === 'asc' ? 'desc' : 'asc') : 'asc';
+  sortKey = key;
+  document.querySelectorAll('.table-card th').forEach(t => t.classList.remove('sort-asc','sort-desc'));
+  th.classList.add(sortDir === 'asc' ? 'sort-asc' : 'sort-desc');
+  applyFilters();
+}
+
+// ── RENDER ──
+function renderTable() {
+  const tbody      = document.getElementById('order-tbody');
+  const total      = filtered.length;
+  const totalPages = Math.ceil(total / PAGE_SIZE);
+  const start      = (currentPage - 1) * PAGE_SIZE;
+  const slice      = filtered.slice(start, start + PAGE_SIZE);
+
+  if (!total) {
+    tbody.innerHTML = `<tr><td colspan="10"><div class="state-box"><div class="icon">📭</div>No orders found.</div></td></tr>`;
+    document.getElementById('pagination').style.display = 'none';
+    return;
+  }
+
+  tbody.innerHTML = slice.map((o, i) => {
+    // count items for this order from allItems (orderid FK)
+    const itemCount = allItems.filter(it => String(it.orderid) === String(o.orderid)).length;
+    const addrShort = [o.order_city, o.order_state].filter(Boolean).join(', ');
+
+    return `<tr data-oid="${o.orderid}">
+      <td style="color:var(--muted);font-size:11px">${start+i+1}</td>
+      <td><span class="chip chip-muted" style="font-family:'Syne',sans-serif;font-weight:700">#${o.orderid}</span></td>
+      <td style="font-size:12px;color:var(--muted)">User #${o.userid}</td>
+      <td style="font-size:12px;color:var(--muted)">${fmtDate(o.order_date)}</td>
+      <td><strong>₹${parseInt(o.total_bill||0).toLocaleString('en-IN')}</strong></td>
+      <td>${statusBadge(o.order_status)}</td>
+      <td>${paymentBadge(o.order_payment)}</td>
+      <td style="font-size:12px;color:var(--muted)">${o.delivery_date ? fmtDate(o.delivery_date) : '<span style="color:var(--muted2)">—</span>'}</td>
+      <td>
+        <div class="addr-short" title="${escHtml([o.order_address,o.order_city,o.order_state,o.order_pincode].filter(Boolean).join(', '))}">${escHtml(addrShort)||'—'}</div>
+        <div style="font-size:11px;color:var(--muted2);margin-top:2px">${o.order_pincode||''} · ${itemCount} item${itemCount===1?'':'s'}</div>
+      </td>
+      <td>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="btn btn-sm" data-oid="${o.orderid}" data-action="view">🔍 View</button>
+          <button class="btn btn-sm btn-success" data-oid="${o.orderid}" data-action="complete" title="Mark Completed">✅</button>
+          <button class="btn btn-sm btn-warning" data-oid="${o.orderid}" data-action="pending" title="Mark Pending">⏳</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  // pagination
+  const pgEl = document.getElementById('pagination');
+  if (totalPages <= 1) { pgEl.style.display='none'; return; }
+  pgEl.style.display = 'flex';
+  document.getElementById('pg-info').textContent =
+    `Showing ${start+1}–${Math.min(start+PAGE_SIZE,total)} of ${total}`;
+
+  let btns = `<button class="pg-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+  for (let p=1; p<=totalPages; p++) {
+    if (totalPages>7 && Math.abs(p-currentPage)>2 && p!==1 && p!==totalPages) {
+      if (p===2||p===totalPages-1) btns+=`<span style="padding:0 4px;color:var(--muted)">…</span>`;
+      continue;
+    }
+    btns+=`<button class="pg-btn ${p===currentPage?'active':''}" onclick="goPage(${p})">${p}</button>`;
+  }
+  btns+=`<button class="pg-btn" onclick="goPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>›</button>`;
+  document.getElementById('pg-btns').innerHTML = btns;
+}
+
+// ── EVENT DELEGATION ──
+document.getElementById('order-tbody').addEventListener('click', function(e) {
+  const btn = e.target.closest('[data-action]');
+
+  if (btn) {
+    // btn is inside a td with stopPropagation, so row won't fire
+    const oid    = btn.dataset.oid;
+    const action = btn.dataset.action;
+    if (action === 'view') {
+      const o = allOrders.find(x => String(x.orderid) === String(oid));
+      if (o) openDrawer(o);
+    } else if (action === 'complete') {
+      quickUpdate(oid, 'completed');
+    } else if (action === 'pending') {
+      quickUpdate(oid, 'pending');
+    }
+    return; // stop here, never fall through to row click
+  }
+
+  // Only open drawer if clicking the row itself (not the actions td)
+  const row = e.target.closest('tr[data-oid]');
+  if (row && !e.target.closest('td:last-child')) {
+    const o = allOrders.find(x => String(x.orderid) === String(row.dataset.oid));
+    if (o) openDrawer(o);
+  }
+});
+
+// ── QUICK UPDATE ──
+async function quickUpdate(orderid, status) {
+  try {
+    const res = await fetch(`/orders/?orderid=${orderid}`, {
+      method: 'PATCH',
+      headers: {'Content-Type':'application/json','X-CSRFToken':getCookie('csrftoken'),"Authorization": "Bearer " + token},
+      body: JSON.stringify({ order_status: status })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const o = allOrders.find(x => String(x.orderid) === String(orderid));
+    if (o) o.order_status = status;
+    updateStats(allOrders);
+    applyFilters();
+    showToast(`Order #${orderid} → ${status}`, 'success');
+  } catch(e) { showToast('Update failed: ' + e.message, 'error'); }
+}
+
+// ── DRAWER ──
+function openDrawer(o) {
+  document.getElementById('d-oid').value              = o.orderid;
+  document.getElementById('drawer-title').textContent = `Order #${o.orderid}`;
+  document.getElementById('d-orderid').textContent    = '#' + o.orderid;
+  document.getElementById('d-date').textContent       = fmtDate(o.order_date);
+  document.getElementById('d-userid').textContent     = 'User #' + (o.userid||'—');
+  document.getElementById('d-coupon').textContent     = o.cupon_code || '—';   // note: typo in model = cupon_code
+  document.getElementById('d-bill').textContent       = '₹' + parseInt(o.total_bill||0).toLocaleString('en-IN');
+  document.getElementById('d-delivdate').textContent  = o.delivery_date ? fmtDate(o.delivery_date) : '—';
+  document.getElementById('d-distance').textContent   = o.delivery_distance ? o.delivery_distance + ' km' : '—';
+  document.getElementById('d-pincode').textContent    = o.order_pincode || '—';
+  document.getElementById('d-address').textContent    =
+    [o.order_address, o.order_city, o.order_state, o.order_pincode].filter(Boolean).join(', ') || '—';
+
+  // items — match on orderid FK
+  const items = allItems.filter(it => String(it.orderid) === String(o.orderid));
+  document.getElementById('items-label').textContent = `Order Items (${items.length})`;
+  // AFTER (fixed) — replace with this:
+document.getElementById('d-items-list').innerHTML = items.length
+  ? items.map((it, i) => {
+      const prod = it.productid || {};
+
+      const name = prod.pname || `Product #${prod.pid || '?'}`;
+
+      // ✅ Use product_price instead of price
+      const price = prod.product_price || prod.price || 0;
+
+      const each = price 
+        ? ` · ₹${parseInt(price).toLocaleString('en-IN')} each`
+        : '';
+
+      const img = prod.pimage1 || prod.pimage2 || '';
+
+      return `
+      <div class="item-row">
+        <div class="item-num">${i+1}</div>
+
+        ${img ? `<img src="${img}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid var(--border);flex-shrink:0" alt="">` : ''}
+
+        <div class="item-info">
+          <div class="item-name">${escHtml(name)}</div>
+          
+          <!-- 🔥 Added price display -->
+          <div class="item-meta">
+            Qty: ${it.product_quantity}
+            ${each}
+          </div>
+
+        </div>
+
+        <div class="item-sub">
+          ₹${parseInt(it.subtotal || 0).toLocaleString('en-IN')}
+        </div>
+      </div>`;
+    }).join('')
+  : `<div style="color:var(--muted);font-size:13px;padding:6px 0">No items found for this order.</div>`;  document.getElementById('d-status').value  = (o.order_status ||'pending').toLowerCase();
+  document.getElementById('d-payment').value = (o.order_payment||'pending').toLowerCase();
+
+  document.getElementById('order-drawer').classList.add('open');
+}
+
+function closeDrawer() { document.getElementById('order-drawer').classList.remove('open'); }
+
+async function saveUpdate() {
+  const orderid = document.getElementById('d-oid').value;
+  if (!orderid) return;
+
+  const status  = document.getElementById('d-status').value;
+  const payment = document.getElementById('d-payment').value;
+  const btn     = document.getElementById('save-btn');
+
+  if (btn.dataset.saving === 'true') return;   // ← guard instead of disabled
+  btn.dataset.saving = 'true';
+  btn.style.opacity  = '0.6';
+  btn.style.cursor   = 'not-allowed';
+  const originalHTML = btn.innerHTML;           // ← save original before touching it
+  btn.innerHTML = 'Saving…';
+
+  try {
+    const res = await fetch(`/orders/?orderid=${orderid}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': getCookie('csrftoken'),
+        'Authorization': 'Bearer ' + token
+      },
+      body: JSON.stringify({ order_status: status, order_payment: payment })
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`HTTP ${res.status}: ${errText}`);
+    }
+
+    const o = allOrders.find(x => String(x.orderid) === String(orderid));
+    if (o) { o.order_status = status; o.order_payment = payment; }
+
+    updateStats(allOrders);
+    applyFilters();
+    showToast('Order updated successfully!', 'success');
+    closeDrawer();
+
+  } catch (e) {
+    console.error('saveUpdate error:', e);
+    showToast('Error: ' + e.message, 'error');
+  } finally {
+    btn.dataset.saving = 'false';
+    btn.style.opacity  = '';
+    btn.style.cursor   = '';
+    btn.innerHTML      = originalHTML;          // ← restore exactly what was there
+  }
+}
+// ── HELPERS ──
+function statusBadge(s) {
+  const v = (s||'').toLowerCase();
+  const m = {pending:'chip-warning',processing:'chip-info',shipped:'chip-purple',completed:'chip-success',cancelled:'chip-danger'};
+  return `<span class="chip ${m[v]||'chip-muted'}">${s||'—'}</span>`;
+}
+function paymentBadge(p) {
+  const v = (p||'').toLowerCase();
+  const m = {paid:'chip-success',pending:'chip-warning',failed:'chip-danger',refunded:'chip-info'};
+  return `<span class="chip ${m[v]||'chip-muted'}">${p||'—'}</span>`;
+}
+function fmtDate(d) {
+  if (!d) return '—';
+  const dt = new Date(d);
+  return isNaN(dt) ? d : dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+}
+function showLoading() {
+  document.getElementById('order-tbody').innerHTML =
+    `<tr class="loading-row"><td colspan="10"><div class="spinner"></div><div>Loading orders…</div></td></tr>`;
+}
+function goPage(p) { currentPage=p; renderTable(); window.scrollTo(0,0); }
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent=msg; t.className=`toast ${type} show`;
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+function getCookie(name) {
+  const v = document.cookie.match('(^|;) ?'+name+'=([^;]*)(;|$)');
+  return v?v[2]:'';
+}
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+document.getElementById('order-drawer').addEventListener('click', function(e){ if(e.target===this) closeDrawer(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeDrawer(); });
+</script>
+
+{% endblock %}

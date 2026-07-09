@@ -1,0 +1,2812 @@
+[
+{
+  "model": "home.user",
+  "pk": 1,
+  "fields": {
+    "name": "Kreta",
+    "email": "krelearn211@gmail.com",
+    "username": "admin",
+    "password": "admin",
+    "phone": "70160",
+    "city": "surat",
+    "state": "Gujarat"
+  }
+},
+{
+  "model": "home.user",
+  "pk": 2,
+  "fields": {
+    "name": "Siddharth",
+    "email": "si123@gmail.com",
+    "username": "siddh123",
+    "password": "12345",
+    "phone": "99999",
+    "city": "ahmedabad",
+    "state": "Gujarat"
+  }
+},
+{
+  "model": "home.user",
+  "pk": 3,
+  "fields": {
+    "name": "Rohit",
+    "email": "rnpatel12@gmail.com",
+    "username": "rnp",
+    "password": "8989",
+    "phone": "963456",
+    "city": "mumbai",
+    "state": "maharashtr"
+  }
+},
+{
+  "model": "home.user",
+  "pk": 5,
+  "fields": {
+    "name": "anita",
+    "email": "an67@gmail.com",
+    "username": "annu",
+    "password": "8990",
+    "phone": "94265",
+    "city": "surat",
+    "state": "Gujarat"
+  }
+},
+{
+  "model": "home.category",
+  "pk": 1,
+  "fields": {
+    "cname": "Cloth"
+  }
+},
+{
+  "model": "home.category",
+  "pk": 2,
+  "fields": {
+    "cname": "Jewelery"
+  }
+},
+{
+  "model": "home.category",
+  "pk": 3,
+  "fields": {
+    "cname": "Perfumes"
+  }
+},
+{
+  "model": "home.category",
+  "pk": 4,
+  "fields": {
+    "cname": "Watch"
+  }
+},
+{
+  "model": "home.category",
+  "pk": 5,
+  "fields": {
+    "cname": "FootWear"
+  }
+},
+{
+  "model": "home.product",
+  "pk": 9,
+  "fields": {
+    "cid": 1,
+    "pname": "Allen Solly Men’s Polo T‑Shirt",
+    "description": "60% Cotton And 40% Polyester Regular Fit; Banded Collar Wash With Mild Detergent, Do Not Bleach, Dry In Shade Closure Type: Button",
+    "pimage1": "products/image1.jpg",
+    "pimage2": "products/image2.jpg",
+    "pimage3": "products/image3.jpg",
+    "quantity": 100,
+    "size": "free",
+    "gender": "male",
+    "type": "T Shirt",
+    "price": 799
+  }
+},
+{
+  "model": "home.product",
+  "pk": 10,
+  "fields": {
+    "cid": 1,
+    "pname": "Peter England Men's Cotton-Polyester Chevron Polo T-Shirt",
+    "description": "Material composition60% Cotton, 40% Polyester Fit typeRelaxed Fit Sleeve typeHalf Sleeve Collar styleCrew Neck LengthStandard Length Neck styleCollared Neck",
+    "pimage1": "products/image1_SrYzrnP.jpg",
+    "pimage2": "products/image2_e7SXj1i.jpg",
+    "pimage3": "products/image3_RkT5FKU.jpg",
+    "quantity": 10,
+    "size": "free",
+    "gender": "male",
+    "type": "T Shirt",
+    "price": 999
+  }
+},
+{
+  "model": "home.product",
+  "pk": 11,
+  "fields": {
+    "cid": 1,
+    "pname": "Men's Beige Blazer, Single Button, Slim Fit, Formal Casual Jacket",
+    "description": "Material compositionCotton Blend StyleSlim Closure typeButton Care instructionsDry Clean Only Country of OriginIndia",
+    "pimage1": "products/i3.1.jpg",
+    "pimage2": "products/i3.2.jpg",
+    "pimage3": "products/i3.3.jpg",
+    "quantity": 100,
+    "size": "40",
+    "gender": "male",
+    "type": "Blazer",
+    "price": 1000
+  }
+},
+{
+  "model": "home.product",
+  "pk": 12,
+  "fields": {
+    "cid": 1,
+    "pname": "Men Cotton Blend Solid Single Breasted Blazer with Notched Lapel",
+    "description": "Material compositionCotton StyleSingle breasted Closure typeButton PatternSolid Country of OriginIndia",
+    "pimage1": "products/i4.1.jpg",
+    "pimage2": "products/i4.2.jpg",
+    "pimage3": "products/i4.3.jpg",
+    "quantity": 10,
+    "size": "40",
+    "gender": "male",
+    "type": "Blazer",
+    "price": 1200
+  }
+},
+{
+  "model": "home.product",
+  "pk": 13,
+  "fields": {
+    "cid": 1,
+    "pname": "Jeans for Men | Casual Jeans for Men | Loose Fit Denim",
+    "description": "Material typeDenim LengthStandard Length StyleClassic Closure typeButton Care instructionsMachine Wash Fit typeLoose Country of OriginIndia",
+    "pimage1": "products/i5.1.jpg",
+    "pimage2": "products/i5.2.jpg",
+    "pimage3": "products/i5.3.jpg",
+    "quantity": 50,
+    "size": "34",
+    "gender": "male",
+    "type": "Jeans",
+    "price": 850
+  }
+},
+{
+  "model": "home.product",
+  "pk": 14,
+  "fields": {
+    "cid": 1,
+    "pname": "Bewakoof Men's Solid Super Baggy Fit Cotton Jeans",
+    "description": "Material typeCotton LengthAnkle Length StyleModern Closure typeButton Occasion typeCasual Care instructionsMachine Wash Country of OriginIndia",
+    "pimage1": "products/i6.1.jpg",
+    "pimage2": "products/i6.2.jpg",
+    "pimage3": "products/i6.3.jpg",
+    "quantity": 10,
+    "size": "30",
+    "gender": "male",
+    "type": "Jeans",
+    "price": 999
+  }
+},
+{
+  "model": "home.product",
+  "pk": 15,
+  "fields": {
+    "cid": 1,
+    "pname": "FITINC Contrast Panel Sports Jacket for Men",
+    "description": "Material compositionPolyester StyleRegular Jacket Fit typeRegular LengthStandard Length PatternSolid Care instructionsMachine Wash Country of OriginIndia",
+    "pimage1": "products/i7.1.jpg",
+    "pimage2": "products/i7.2.jpg",
+    "pimage3": "products/i7.3.jpg",
+    "quantity": 100,
+    "size": "XL",
+    "gender": "male",
+    "type": "Sports Jacket",
+    "price": 599
+  }
+},
+{
+  "model": "home.product",
+  "pk": 16,
+  "fields": {
+    "cid": 1,
+    "pname": "Lymio Jackets || Jacket for men || Lightweight Outwear Jacket (J-10-11)",
+    "description": "Material compositionPolyester StyleRegular Jacket Fit typeRegular LengthStandard Length PatternSolid Care instructionsMachine Wash Country of OriginIndia",
+    "pimage1": "products/i8.1.jpg",
+    "pimage2": "products/i8.2.jpg",
+    "pimage3": "products/i8.3.jpg",
+    "quantity": 100,
+    "size": "XL",
+    "gender": "male",
+    "type": "Men Jacket",
+    "price": 999
+  }
+},
+{
+  "model": "home.product",
+  "pk": 17,
+  "fields": {
+    "cid": 1,
+    "pname": "BULLMER Clothing Set with Trendy Shirt & Pants Co-ords for Men",
+    "description": "Material typeCotton Blend Fit typeRegular Fit StyleMens Co-ords Closure typeButton Care instructionsHand Wash Only Age range descriptionAdult Country of OriginIndia",
+    "pimage1": "products/i9.1.jpg",
+    "pimage2": "products/i9.2.jpg",
+    "pimage3": "products/i9.3.jpg",
+    "quantity": 10,
+    "size": "free",
+    "gender": "male",
+    "type": "Mens Co-ords",
+    "price": 1000
+  }
+},
+{
+  "model": "home.product",
+  "pk": 18,
+  "fields": {
+    "cid": 1,
+    "pname": "BULLMER Trendy Clothing Set with Shirt & Pants Co-ords for Men",
+    "description": "Material typeCotton Blend Fit typeRegular Fit StyleMens Co-ords Closure typeButton Care instructionsHand Wash Only Age range descriptionAdult Country of OriginIndia",
+    "pimage1": "products/i10.1.jpg",
+    "pimage2": "products/i10.2.jpg",
+    "pimage3": "products/i10.3.jpg",
+    "quantity": 100,
+    "size": "free",
+    "gender": "male",
+    "type": "Mens Co-ords",
+    "price": 799
+  }
+},
+{
+  "model": "home.product",
+  "pk": 19,
+  "fields": {
+    "cid": 1,
+    "pname": "ROCKSY Formal, Smart Casual Blazer for Women, Regular Fit Stylish Blazer for Women",
+    "description": "Material composition70% Cotton, 30% Polyester StyleSingle breasted Closure typeButton Care instructionsMachine Wash Country of OriginIndia",
+    "pimage1": "products/i11.1.jpg",
+    "pimage2": "products/i11.2.jpg",
+    "pimage3": "products/i11.3.jpg",
+    "quantity": 10,
+    "size": "XL",
+    "gender": "female",
+    "type": "Blazer",
+    "price": 899
+  }
+},
+{
+  "model": "home.product",
+  "pk": 20,
+  "fields": {
+    "cid": 1,
+    "pname": "FableStreet Single Breasted Blazer - Navy Blue",
+    "description": "Material compositionPolyester StyleSingle breasted Closure typeButton PatternStriped Country of OriginIndia",
+    "pimage1": "products/i12.1.jpg",
+    "pimage2": "products/i12.2.jpg",
+    "pimage3": "products/i12.3.jpg",
+    "quantity": 10,
+    "size": "L",
+    "gender": "female",
+    "type": "Blazer",
+    "price": 2757
+  }
+},
+{
+  "model": "home.product",
+  "pk": 21,
+  "fields": {
+    "cid": 1,
+    "pname": "VERO Moda Women's Flared Fit Jeans",
+    "description": "Material typeCotton LengthStandard Length StyleModern Closure typeZipper Care instructionsMachine Wash Fit typeFlared Country of OriginBangladesh",
+    "pimage1": "products/i13.1.jpg",
+    "pimage2": "products/i13.2.jpg",
+    "pimage3": "products/i13.3.jpg",
+    "quantity": 100,
+    "size": "L",
+    "gender": "female",
+    "type": "Jeans",
+    "price": 1550
+  }
+},
+{
+  "model": "home.product",
+  "pk": 22,
+  "fields": {
+    "cid": 1,
+    "pname": "U.S. Polo Assn. Women Jeans",
+    "description": "Material typeCotton LengthShort Length StyleClassic Closure typeButton Care instructionsMachine Wash Fit typeLoose Country of OriginIndia",
+    "pimage1": "products/i14.1.jpg",
+    "pimage2": "products/i14.2.jpg",
+    "pimage3": "products/i14.3.jpg",
+    "quantity": 10,
+    "size": "XL",
+    "gender": "female",
+    "type": "Jeans",
+    "price": 999
+  }
+},
+{
+  "model": "home.product",
+  "pk": 23,
+  "fields": {
+    "cid": 1,
+    "pname": "INDO ERA Women's Pure Cotton Embroidered Calf Length Straight Kurta and Pant with Dupatta Set (KH0WH",
+    "description": "Material compositionPure Cotton LengthCalf Length Sleeve type3/4 Sleeve Neck styleV Neck StyleStraight Material typeCotton Country of OriginIndia",
+    "pimage1": "products/i15.1.jpg",
+    "pimage2": "products/i15.2.jpg",
+    "pimage3": "products/i15.3.jpg",
+    "quantity": 10,
+    "size": "XL",
+    "gender": "female",
+    "type": "Straight Kurta Trousers With Dupatta set",
+    "price": 3000
+  }
+},
+{
+  "model": "home.product",
+  "pk": 24,
+  "fields": {
+    "cid": 1,
+    "pname": "PARTHVI Women's Pure Cotton Printed Straight Kurta Set with Palazzo Pants & Dupatta- Ethnic Wear, Gr",
+    "description": "Material compositionCotton LengthCalf Length Sleeve type3/4 Sleeve Neck styleV Neck StyleRegular Material typeCotton Country of OriginIndia",
+    "pimage1": "products/i16.1.jpg",
+    "pimage2": "products/i16.2.jpg",
+    "pimage3": "products/i16.3.jpg",
+    "quantity": 100,
+    "size": "2XL",
+    "gender": "female",
+    "type": "PrintedKurta with Pant Pyjama and Dupatta Set",
+    "price": 758
+  }
+},
+{
+  "model": "home.product",
+  "pk": 25,
+  "fields": {
+    "cid": 1,
+    "pname": "AKHILAM Women's Woven Design Leheriya Georgette Saree With Unstiched Blouse Piece",
+    "description": "Material compositionGeorgette Weave typePlain Design nameGeorgette Length6 yards Occasion typeFestival, Party, Wedding, Ceremoney, Casual PatternWoven Design Country of OriginIndia",
+    "pimage1": "products/i17.1.jpg",
+    "pimage2": "products/i17.2.jpg",
+    "pimage3": "products/i17.3.jpg",
+    "quantity": 20,
+    "size": "free",
+    "gender": "female",
+    "type": "Silk Sarees",
+    "price": 1000
+  }
+},
+{
+  "model": "home.product",
+  "pk": 26,
+  "fields": {
+    "cid": 1,
+    "pname": "AKHILAM Women's Shimmer Organza Sequence Embroidery Saree With Unstitched Blouse Piece",
+    "description": "Material compositionGeorgette Weave typePlain Occasion typeFestival, Party, Wedding PatternStriped Included componentsBlouse Care instructionsDry Clean Only Country of OriginIndia",
+    "pimage1": "products/i18.1.jpg",
+    "pimage2": "products/i18.2.jpg",
+    "pimage3": "products/i18.3.jpg",
+    "quantity": 25,
+    "size": "free",
+    "gender": "female",
+    "type": "Women's Sarees",
+    "price": 898
+  }
+},
+{
+  "model": "home.product",
+  "pk": 27,
+  "fields": {
+    "cid": 1,
+    "pname": "BlissClub BareButter Pullover with Zip | Marshmallow Comfort | Relaxed fit | Funnel Neck | Cuffed Sl",
+    "description": "Material compositionPolyester-blend Sleeve typeLong Sleeve Material typePolyester Blend Fit typeRegular LengthStandard Length Neck styleFunnel Neck Country of OriginIndia",
+    "pimage1": "products/i19.1.jpg",
+    "pimage2": "products/i19.2.jpg",
+    "pimage3": "products/i19.3.png",
+    "quantity": 30,
+    "size": "L",
+    "gender": "female",
+    "type": "Pullover Sweater",
+    "price": 2499
+  }
+},
+{
+  "model": "home.product",
+  "pk": 28,
+  "fields": {
+    "cid": 1,
+    "pname": "BlissClub Womens COAT",
+    "description": "Material compositionPolyester StyleWestern Fit typeRegular LengthStandard Length PatternSolid Care instructionsMachine Wash Country of OriginIndia",
+    "pimage1": "products/i20.1.jpg",
+    "pimage2": "products/i20.2.jpg",
+    "pimage3": "products/i20.3.jpg",
+    "quantity": 30,
+    "size": "2XL",
+    "gender": "female",
+    "type": "COAT",
+    "price": 1799
+  }
+},
+{
+  "model": "home.product",
+  "pk": 29,
+  "fields": {
+    "cid": 2,
+    "pname": "Shining Diva Fashion 18 Pairs Combo Earring Set Latest Stylish Western Earrings for Women and Girls",
+    "description": "Material typeMetal Metal typeNo Metal Type Gem typeNo Gemstone Occasion typeWedding, Party wear, Anniversary, Birthday, Valentine's Day Item type nameHoop Earrings Country of OriginIndia",
+    "pimage1": "products/ic2.1.1.jpg",
+    "pimage2": "products/ic2.1.2.jpg",
+    "pimage3": "products/ic2.1.3.jpg",
+    "quantity": 10,
+    "size": null,
+    "gender": "female",
+    "type": "Hoop Earrings",
+    "price": 499
+  }
+},
+{
+  "model": "home.product",
+  "pk": 30,
+  "fields": {
+    "cid": 2,
+    "pname": "ZENEME Rhodium Plated Silver Toned White American Diamond Studded Necklace With Earring Jewellery Se",
+    "description": "Clasp typeHook Clasp Material typeBrass Metal typeBrass Chain typeBox Gem typeAmerican Diamond Occasion typeEngagement, Wedding, Anniversary, Birthday, Cocktail Party Country of OriginIndia",
+    "pimage1": "products/ic2.2.1.jpg",
+    "pimage2": "products/ic2.2.2.jpg",
+    "pimage3": "products/ic2.2.3.jpg",
+    "quantity": 10,
+    "size": null,
+    "gender": "female",
+    "type": "Elegant Jewellery Set",
+    "price": 769
+  }
+},
+{
+  "model": "home.product",
+  "pk": 31,
+  "fields": {
+    "cid": 2,
+    "pname": "GIVA 925 Silver Rose Gold Drop Wreath Pendant With Link Chain",
+    "description": "Clasp typeLobster Material typeSterling Silver Metal typeSterling Silver Chain typeLink Total metal weight1.5 Grams Gem typeZircon Country of OriginIndia",
+    "pimage1": "products/ic2.3.1.jpg",
+    "pimage2": "products/ic2.3.2.jpg",
+    "pimage3": "products/ic2.3.3.jpg",
+    "quantity": 10,
+    "size": null,
+    "gender": "female",
+    "type": "Pendant Necklaces",
+    "price": 3000
+  }
+},
+{
+  "model": "home.product",
+  "pk": 32,
+  "fields": {
+    "cid": 2,
+    "pname": "GIVA 925 Silver Heart Lock Bracelet Anklet Pendant with Link Chain",
+    "description": "Material typeMetal Metal typeSterling Silver Clasp typeLobster Claw SizeOne Size Gem typeCubic Zirconia Occasion typeChristmas, New Year, Valentines Day, Happy Birthday, Anniversary Country of OriginI",
+    "pimage1": "products/ic2.4.1.jpg",
+    "pimage2": "products/ic2.4.2.jpg",
+    "pimage3": "products/ic2.4.3.jpg",
+    "quantity": 10,
+    "size": null,
+    "gender": "female",
+    "type": "Bracelets",
+    "price": 1000
+  }
+},
+{
+  "model": "home.product",
+  "pk": 33,
+  "fields": {
+    "cid": 2,
+    "pname": "GIVA 925 Silver Rose Gold Star Constellation Pendant with Link Chain",
+    "description": "Clasp typeSpring Ring Material typeSterling Silver Metal typeSterling Silver Chain typeLink Gem typeCubic Zirconia Occasion typeBridal Shower, Engagement, Christmas, Happy Birthday, Anniversary Countr",
+    "pimage1": "products/ic2.5.1.jpg",
+    "pimage2": "products/ic2.5.2.jpg",
+    "pimage3": "products/ic2.5.3.jpg",
+    "quantity": 100,
+    "size": null,
+    "gender": "female",
+    "type": "Pendant Necklaces",
+    "price": 500
+  }
+},
+{
+  "model": "home.product",
+  "pk": 34,
+  "fields": {
+    "cid": 2,
+    "pname": "Yellow Chimes Kada Bracelets for Men Stainless Steel Black Kadaa Bracelet for Men and Boys.",
+    "description": "Material typeStainless Steel Metal typeStainless Steel Clasp typeMagnetic Size2.6 inches (Diameter) x 2.2 (Length) Gem typeNo gemstone Occasion typeValentines Day, Happy Birthday, Anniversary, Casual",
+    "pimage1": "products/ic2.6.1.jpg",
+    "pimage2": "products/ic2.6.2.jpg",
+    "pimage3": "products/ic2.6.3.jpg",
+    "quantity": 90,
+    "size": null,
+    "gender": "male",
+    "type": "Bracelets",
+    "price": 1000
+  }
+},
+{
+  "model": "home.product",
+  "pk": 35,
+  "fields": {
+    "cid": 2,
+    "pname": "SALTY ALPHA Anti Tarnish Stainless Steel Rocky Locket Neck Chain for Men | Stylish Pendant Necklace",
+    "description": "Clasp typeLobster Material typeStainless Steel Metal typeStainless Steel Chain typeCable Gem typeNo Gemstone Occasion typeEngagement, Valentines Day, Wedding, Happy Birthday, Anniversary Country of Or",
+    "pimage1": "products/ic2.7.1.jpg",
+    "pimage2": "products/ic2.7.2.jpg",
+    "pimage3": "products/ic2.7.3.jpg",
+    "quantity": 55,
+    "size": null,
+    "gender": "male",
+    "type": "Chain Necklaces",
+    "price": 199
+  }
+},
+{
+  "model": "home.product",
+  "pk": 36,
+  "fields": {
+    "cid": 2,
+    "pname": "Fashion Frill Stylish Bracelet for Men Stainless Steel Hand Chain Band Jewellery Accessories",
+    "description": "Material typeStainless Steel Metal typeNo Metal Type Clasp typeLobster Claw Size22 CM Gem typeNo Gemstone Occasion typeEngagement, Valentines Day, Wedding, Happy Birthday, Anniversary Country of Origi",
+    "pimage1": "products/ic2.8.1.jpg",
+    "pimage2": "products/ic2.8.2.jpg",
+    "pimage3": "products/ic2.8.3.jpg",
+    "quantity": 100,
+    "size": null,
+    "gender": "male",
+    "type": "Bracelets",
+    "price": 399
+  }
+},
+{
+  "model": "home.product",
+  "pk": 37,
+  "fields": {
+    "cid": 2,
+    "pname": "ZAVYA 925 Silver Infinite Sparkle of Love Adjustable Rhodium Plated Ring",
+    "description": "Ring sizeAdjustable Material typeSilver Metal typeSterling Silver Gem typeCubic Zirconia Occasion typeBachelorette Party, Wedding, Anniversary, Birthday, Valentine's Day Item type nameStatement Ring C",
+    "pimage1": "products/ic2.9.1.jpg",
+    "pimage2": "products/ic2.9.2.jpg",
+    "pimage3": "products/ic2.9.3.jpg",
+    "quantity": 10,
+    "size": "5.1 x 1 x",
+    "gender": "female",
+    "type": "Statement Ring",
+    "price": 999
+  }
+},
+{
+  "model": "home.product",
+  "pk": 38,
+  "fields": {
+    "cid": 2,
+    "pname": "Sukkhi Creative Traditional Indian Fashion Gold Plated Multi Layer Pearls Ear Chain with Jhumka",
+    "description": "Material typeMetal Metal typeNo Metal Type Chain typeBead Gem typeNo Gemstone Occasion typeEngagement, Wedding, Diwali, Anniversary, Birthday Item type nameJhumkis Country of OriginIndia",
+    "pimage1": "products/ic2.10.1.jpg",
+    "pimage2": "products/ic2.10.2.jpg",
+    "pimage3": "products/ic2.10.3.jpg",
+    "quantity": 100,
+    "size": null,
+    "gender": "female",
+    "type": "Jhumkis",
+    "price": 469
+  }
+},
+{
+  "model": "home.product",
+  "pk": 39,
+  "fields": {
+    "cid": 3,
+    "pname": "EM5 Coffee Elixir Unisex Perfume | Warm Coffee, Spicy & Vanilla Fragrance",
+    "description": "☕ Rich coffee inspired warm & spicy unisex fragrance. ☕Top Notes: Cinnamon, Cardamom, Ginger, Middle Notes: Praline, Candied Fruits, White Flowers, Base Notes: Vanilla, Coffee, Tonka Bean, Benzoin, Mu",
+    "pimage1": "products/i1.jpg",
+    "pimage2": "products/i2.jpg",
+    "pimage3": "products/i3.jpg",
+    "quantity": 30,
+    "size": null,
+    "gender": "female",
+    "type": "Perfume - Eau De Parfum",
+    "price": 499
+  }
+},
+{
+  "model": "home.product",
+  "pk": 40,
+  "fields": {
+    "cid": 3,
+    "pname": "Bella Vita Luxury | Perfume Gift Set for Women | Perfume for Woman",
+    "description": "Brand\tBella Vita Luxury Item Form\tLiquid Item Volume\t80 Millilitres Scent\tFloral Special Feature\tLeak Proof, Long Lasting, Pocket Size, Portable, Travel Size",
+    "pimage1": "products/im1.jpg",
+    "pimage2": "products/im2.jpg",
+    "pimage3": "products/im3.jpg",
+    "quantity": 10,
+    "size": null,
+    "gender": "female",
+    "type": "Women Perfume",
+    "price": 1000
+  }
+},
+{
+  "model": "home.product",
+  "pk": 41,
+  "fields": {
+    "cid": 3,
+    "pname": "Brand\tHIRA Item Form\tLiquid Item Volume\t50 Millilitres Scent Wine tastings Special Feature\tLong Las",
+    "description": "Brand\tHIRA Item Form\tLiquid Item Volume\t50 Millilitres Scent\tWine tastings Special Feature\tLong Lasting, Portable, Travel Size",
+    "pimage1": "products/ima1.jpg",
+    "pimage2": "products/ima2.jpg",
+    "pimage3": "products/ima3.jpg",
+    "quantity": 100,
+    "size": null,
+    "gender": "female",
+    "type": "Women's Perfume",
+    "price": 899
+  }
+},
+{
+  "model": "home.product",
+  "pk": 42,
+  "fields": {
+    "cid": 3,
+    "pname": "Ajmal Silver Shade Perfume for Men | 100ml Eau De Parfum for Man",
+    "description": "Brand\tAjmal Item Form\tLiquid Item Volume\t100 Millilitres Scent\tFruity Citrus Fresh, Floral, Woody Musky Special Feature\tLong Lasting",
+    "pimage1": "products/imag1.jpg",
+    "pimage2": "products/imag2.jpg",
+    "pimage3": "products/imag3.jpg",
+    "quantity": 10,
+    "size": null,
+    "gender": "male",
+    "type": "Perfume for Men",
+    "price": 699
+  }
+},
+{
+  "model": "home.product",
+  "pk": 43,
+  "fields": {
+    "cid": 3,
+    "pname": "JOHN WARREN AQUA Luxury Perfume For Men",
+    "description": "Brand\tJOHN WARREN Item Form\tLiquid Item Volume\t100 Millilitres Scent\tAquatic Special Feature\tScented, Travel Size",
+    "pimage1": "products/image1.1.jpg",
+    "pimage2": "products/image1.2.jpg",
+    "pimage3": "products/image1.3.jpg",
+    "quantity": 100,
+    "size": null,
+    "gender": "male",
+    "type": "Perfume for Men",
+    "price": 999
+  }
+},
+{
+  "model": "home.product",
+  "pk": 44,
+  "fields": {
+    "cid": 4,
+    "pname": "Joker & Witch Amsterdam Faux Leather/PU Analogue Watch for Women",
+    "description": "Case diameter34 Band colourGray Band material typeStainless Steel Warranty typeManufacturer Watch movement typeQuartz Item weight0.13 Kilograms",
+    "pimage1": "products/ic4.1.1.jpg",
+    "pimage2": "products/ic4.1.2.jpg",
+    "pimage3": "products/ic4.1.3.jpg",
+    "quantity": 100,
+    "size": null,
+    "gender": "female",
+    "type": "Casual Watch",
+    "price": 999
+  }
+},
+{
+  "model": "home.product",
+  "pk": 45,
+  "fields": {
+    "cid": 4,
+    "pname": "Joker & Witch Cinque Faux Leather Analogue Watch for Women",
+    "description": "Case diameter26 Band colourRose Gold Band material typeStainless Steel Warranty typeContact Seller of Record Watch movement typeQuartz Item weight100 Grams Country of OriginChina",
+    "pimage1": "products/ic4.2.1.jpg",
+    "pimage2": "products/ic4.2.2.jpg",
+    "pimage3": "products/ic4.2.3.jpg",
+    "quantity": 100,
+    "size": null,
+    "gender": "female",
+    "type": "Casual Watch",
+    "price": 799
+  }
+},
+{
+  "model": "home.product",
+  "pk": 46,
+  "fields": {
+    "cid": 4,
+    "pname": "Noise Twist 2 Smart Watch",
+    "description": "Operating System\tandroid Special Feature\tActivity Tracker, Alarm Clock, Lightweight, Notifications, Touchscreen Connectivity Technology\tBluetooth Wireless Communication Standard\tBluetooth GPS\tNo GPS",
+    "pimage1": "products/ic4.3.1.jpg",
+    "pimage2": "products/ic4.3.2.jpg",
+    "pimage3": "products/ic4.3.3.jpg",
+    "quantity": 49,
+    "size": null,
+    "gender": "both",
+    "type": "watch",
+    "price": 1699
+  }
+},
+{
+  "model": "home.product",
+  "pk": 47,
+  "fields": {
+    "cid": 4,
+    "pname": "Shocknshop Digital Sports Stylish Multifunctional Electronic LED Black Dial Wrist Watch for Men Boys",
+    "description": "Case diameter58 Millimetres Band colourBlack Band material typeRubber Warranty typeContact Seller of Record Watch movement typeQuartz Item weight100 Grams Country of OriginIndia",
+    "pimage1": "products/ic4.4.1.jpg",
+    "pimage2": "products/ic4.2.jpg",
+    "pimage3": "products/ic4.4.3.jpg",
+    "quantity": 100,
+    "size": null,
+    "gender": "male",
+    "type": "Digital Sports Stylish Multi Functional Watch",
+    "price": 1000
+  }
+},
+{
+  "model": "home.product",
+  "pk": 48,
+  "fields": {
+    "cid": 4,
+    "pname": "Shocknshop LED Digital Sports Multi Functional Black Dial Watch for Mens Boys -W1257",
+    "description": "Case diameter49 Millimetres Band colourBlack Band material typeRubber Warranty typeContact Seller of Record Watch movement typeQuartz Item weight100 Grams Country of OriginIndia",
+    "pimage1": "products/ic4.5.1.jpg",
+    "pimage2": "products/ic4.5.2.jpg",
+    "pimage3": "products/ic4.5.3.jpg",
+    "quantity": 100,
+    "size": null,
+    "gender": "male",
+    "type": "Digital EL Light Multi Functional Watch",
+    "price": 999
+  }
+},
+{
+  "model": "home.product",
+  "pk": 49,
+  "fields": {
+    "cid": 4,
+    "pname": "Giordano Modern Analog Watch for Women – Sleek Dial with Unique Chain-Link Bracelet and Stylish Stai",
+    "description": "Case diameter33 Millimetres Band colourRose Gold Band material typeStainless Steel Warranty typeManufacturer Watch movement typeQuartz Item weight200 Grams Country of OriginIndia",
+    "pimage1": "products/ic4.6.1.jpg",
+    "pimage2": "products/ic4.6.2.jpg",
+    "pimage3": "products/ic4.6.3.jpg",
+    "quantity": 100,
+    "size": null,
+    "gender": "female",
+    "type": "Casual Watch",
+    "price": 3499
+  }
+},
+{
+  "model": "home.product",
+  "pk": 50,
+  "fields": {
+    "cid": 4,
+    "pname": "Titan Karishma Analog Multi-Colour Dial Men's Watch",
+    "description": "Case diameter38 Millimetres Band colourSilver Band material typeStainless Steel Warranty typeManufacturer Watch movement typeQuartz Item weight0.31 Pounds Country of OriginIndia",
+    "pimage1": "products/ic4.7.1.jpg",
+    "pimage2": "products/ic4.7.2.jpg",
+    "pimage3": "products/ic4.7.3.jpg",
+    "quantity": 100,
+    "size": null,
+    "gender": "male",
+    "type": "Watch",
+    "price": 1415
+  }
+},
+{
+  "model": "home.cart",
+  "pk": 16,
+  "fields": {
+    "uid": 5,
+    "pid": 29,
+    "quantity": 1
+  }
+},
+{
+  "model": "home.order",
+  "pk": 1,
+  "fields": {
+    "userid": 1,
+    "cupon_code": null,
+    "order_date": "2026-01-27",
+    "order_address": "surat",
+    "order_city": "surat",
+    "order_state": "gujarat",
+    "order_pincode": 9090,
+    "order_status": "completed",
+    "order_payment": "paid",
+    "delivery_date": "2026-02-01",
+    "delivery_distance": null,
+    "total_bill": 4460
+  }
+},
+{
+  "model": "home.order",
+  "pk": 2,
+  "fields": {
+    "userid": 1,
+    "cupon_code": null,
+    "order_date": "2026-01-30",
+    "order_address": "surat",
+    "order_city": "surat",
+    "order_state": "gujarat",
+    "order_pincode": 8080,
+    "order_status": "completed",
+    "order_payment": "paid",
+    "delivery_date": "2026-02-04",
+    "delivery_distance": null,
+    "total_bill": 880
+  }
+},
+{
+  "model": "home.order",
+  "pk": 3,
+  "fields": {
+    "userid": 1,
+    "cupon_code": null,
+    "order_date": "2026-04-01",
+    "order_address": "surat",
+    "order_city": "surat",
+    "order_state": "gujarat",
+    "order_pincode": 9090,
+    "order_status": "completed",
+    "order_payment": "pending",
+    "delivery_date": "2026-04-06",
+    "delivery_distance": null,
+    "total_bill": 2168
+  }
+},
+{
+  "model": "home.order",
+  "pk": 4,
+  "fields": {
+    "userid": 5,
+    "cupon_code": null,
+    "order_date": "2026-04-02",
+    "order_address": "surat",
+    "order_city": "surat",
+    "order_state": "Gujarat",
+    "order_pincode": 9000,
+    "order_status": "pending",
+    "order_payment": "pending",
+    "delivery_date": "2026-04-07",
+    "delivery_distance": null,
+    "total_bill": 2000
+  }
+},
+{
+  "model": "home.order",
+  "pk": 5,
+  "fields": {
+    "userid": 5,
+    "cupon_code": null,
+    "order_date": "2026-04-02",
+    "order_address": "ranip",
+    "order_city": "ahmedabad",
+    "order_state": "Gujarat",
+    "order_pincode": 9090,
+    "order_status": "pending",
+    "order_payment": "pending",
+    "delivery_date": "2026-04-07",
+    "delivery_distance": null,
+    "total_bill": 3000
+  }
+},
+{
+  "model": "home.order",
+  "pk": 6,
+  "fields": {
+    "userid": 5,
+    "cupon_code": null,
+    "order_date": "2026-04-02",
+    "order_address": "surat",
+    "order_city": "surat",
+    "order_state": "Gujarat",
+    "order_pincode": 8888,
+    "order_status": "pending",
+    "order_payment": "pending",
+    "delivery_date": "2026-04-07",
+    "delivery_distance": null,
+    "total_bill": 1699
+  }
+},
+{
+  "model": "home.orderitems",
+  "pk": 6,
+  "fields": {
+    "orderid": 3,
+    "productid": 30,
+    "product_quantity": 1,
+    "subtotal": 769
+  }
+},
+{
+  "model": "home.orderitems",
+  "pk": 7,
+  "fields": {
+    "orderid": 3,
+    "productid": 36,
+    "product_quantity": 1,
+    "subtotal": 399
+  }
+},
+{
+  "model": "home.orderitems",
+  "pk": 8,
+  "fields": {
+    "orderid": 3,
+    "productid": 11,
+    "product_quantity": 1,
+    "subtotal": 1000
+  }
+},
+{
+  "model": "home.orderitems",
+  "pk": 9,
+  "fields": {
+    "orderid": 4,
+    "productid": 32,
+    "product_quantity": 1,
+    "subtotal": 1000
+  }
+},
+{
+  "model": "home.orderitems",
+  "pk": 10,
+  "fields": {
+    "orderid": 4,
+    "productid": 34,
+    "product_quantity": 1,
+    "subtotal": 1000
+  }
+},
+{
+  "model": "home.orderitems",
+  "pk": 11,
+  "fields": {
+    "orderid": 5,
+    "productid": 32,
+    "product_quantity": 3,
+    "subtotal": 3000
+  }
+},
+{
+  "model": "home.orderitems",
+  "pk": 12,
+  "fields": {
+    "orderid": 6,
+    "productid": 46,
+    "product_quantity": 1,
+    "subtotal": 1699
+  }
+},
+{
+  "model": "home.review",
+  "pk": 2,
+  "fields": {
+    "order_item_id": 6,
+    "userid": 1,
+    "productid": 30,
+    "orderid": 3,
+    "star": 4,
+    "review_text": "good"
+  }
+},
+{
+  "model": "home.review",
+  "pk": 3,
+  "fields": {
+    "order_item_id": 7,
+    "userid": 1,
+    "productid": 36,
+    "orderid": 3,
+    "star": 2,
+    "review_text": "avg"
+  }
+},
+{
+  "model": "home.cupon",
+  "pk": 1,
+  "fields": {
+    "cupon_code": "FREE50",
+    "discount_percentage": 50,
+    "valid_from": "2026-04-01",
+    "valid_to": "2026-04-22",
+    "active": true
+  }
+},
+{
+  "model": "home.cupon",
+  "pk": 3,
+  "fields": {
+    "cupon_code": "FLAT20",
+    "discount_percentage": 20,
+    "valid_from": "2026-04-01",
+    "valid_to": "2026-04-30",
+    "active": true
+  }
+},
+{
+  "model": "home.wishlist",
+  "pk": 4,
+  "fields": {
+    "userid": 1,
+    "productid": 9
+  }
+},
+{
+  "model": "home.wishlist",
+  "pk": 5,
+  "fields": {
+    "userid": 1,
+    "productid": 10
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-01-06T11:32:47.461Z",
+    "user": 1,
+    "content_type": 1,
+    "object_id": "1",
+    "object_repr": "Category object (1)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-01-06T11:32:55.826Z",
+    "user": 1,
+    "content_type": 1,
+    "object_id": "2",
+    "object_repr": "Category object (2)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2026-01-06T11:33:11.228Z",
+    "user": 1,
+    "content_type": 1,
+    "object_id": "3",
+    "object_repr": "Category object (3)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 4,
+  "fields": {
+    "action_time": "2026-01-06T11:36:31.015Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "1",
+    "object_repr": "Product object (1)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 5,
+  "fields": {
+    "action_time": "2026-01-06T11:38:00.445Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "2",
+    "object_repr": "Product object (2)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 6,
+  "fields": {
+    "action_time": "2026-01-06T11:39:33.462Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "3",
+    "object_repr": "Product object (3)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 7,
+  "fields": {
+    "action_time": "2026-01-06T11:40:54.852Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "4",
+    "object_repr": "Product object (4)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 8,
+  "fields": {
+    "action_time": "2026-01-06T11:42:58.574Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "5",
+    "object_repr": "Product object (5)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 9,
+  "fields": {
+    "action_time": "2026-01-06T11:44:08.351Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "6",
+    "object_repr": "Product object (6)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 10,
+  "fields": {
+    "action_time": "2026-01-06T11:50:59.061Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "7",
+    "object_repr": "Product object (7)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 11,
+  "fields": {
+    "action_time": "2026-01-06T11:51:57.502Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "8",
+    "object_repr": "Product object (8)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 12,
+  "fields": {
+    "action_time": "2026-01-06T11:52:37.717Z",
+    "user": 1,
+    "content_type": 4,
+    "object_id": "1",
+    "object_repr": "User object (1)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 13,
+  "fields": {
+    "action_time": "2026-01-27T12:10:30.466Z",
+    "user": 1,
+    "content_type": 5,
+    "object_id": "1",
+    "object_repr": "Order object (1)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Order status\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 14,
+  "fields": {
+    "action_time": "2026-03-25T10:17:32.690Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "7",
+    "object_repr": "Product object (7)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Description\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 15,
+  "fields": {
+    "action_time": "2026-03-25T10:44:11.928Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "9",
+    "object_repr": "Product object (9)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 16,
+  "fields": {
+    "action_time": "2026-03-25T10:48:35.255Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "10",
+    "object_repr": "Product object (10)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 17,
+  "fields": {
+    "action_time": "2026-03-25T11:33:29.506Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "6",
+    "object_repr": "Product object (6)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 18,
+  "fields": {
+    "action_time": "2026-03-26T08:16:19.823Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "8",
+    "object_repr": "Product object (8)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 19,
+  "fields": {
+    "action_time": "2026-03-26T08:16:19.823Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "7",
+    "object_repr": "Product object (7)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 20,
+  "fields": {
+    "action_time": "2026-03-26T08:16:19.823Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "5",
+    "object_repr": "Product object (5)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 21,
+  "fields": {
+    "action_time": "2026-03-26T08:16:19.823Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "4",
+    "object_repr": "Product object (4)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 22,
+  "fields": {
+    "action_time": "2026-03-26T08:16:19.823Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "3",
+    "object_repr": "Product object (3)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 23,
+  "fields": {
+    "action_time": "2026-03-26T08:16:19.823Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "2",
+    "object_repr": "Product object (2)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 24,
+  "fields": {
+    "action_time": "2026-03-26T08:16:19.824Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "1",
+    "object_repr": "Product object (1)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 25,
+  "fields": {
+    "action_time": "2026-03-26T08:23:24.681Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "11",
+    "object_repr": "Product object (11)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 26,
+  "fields": {
+    "action_time": "2026-03-26T08:27:46.103Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "12",
+    "object_repr": "Product object (12)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 27,
+  "fields": {
+    "action_time": "2026-03-26T08:31:07.351Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "13",
+    "object_repr": "Product object (13)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 28,
+  "fields": {
+    "action_time": "2026-03-26T08:34:03.332Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "14",
+    "object_repr": "Product object (14)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 29,
+  "fields": {
+    "action_time": "2026-03-26T09:52:08.524Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "15",
+    "object_repr": "Product object (15)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 30,
+  "fields": {
+    "action_time": "2026-03-26T09:55:30.576Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "16",
+    "object_repr": "Product object (16)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 31,
+  "fields": {
+    "action_time": "2026-03-26T09:58:36.739Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "17",
+    "object_repr": "Product object (17)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 32,
+  "fields": {
+    "action_time": "2026-03-26T10:00:26.902Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "18",
+    "object_repr": "Product object (18)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 33,
+  "fields": {
+    "action_time": "2026-03-26T10:09:24.866Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "19",
+    "object_repr": "Product object (19)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 34,
+  "fields": {
+    "action_time": "2026-03-26T10:12:18.977Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "20",
+    "object_repr": "Product object (20)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 35,
+  "fields": {
+    "action_time": "2026-03-26T10:15:06.204Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "21",
+    "object_repr": "Product object (21)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 36,
+  "fields": {
+    "action_time": "2026-03-26T10:16:56.202Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "22",
+    "object_repr": "Product object (22)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 37,
+  "fields": {
+    "action_time": "2026-03-26T10:20:57.867Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "23",
+    "object_repr": "Product object (23)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 38,
+  "fields": {
+    "action_time": "2026-03-26T10:24:04.990Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "24",
+    "object_repr": "Product object (24)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 39,
+  "fields": {
+    "action_time": "2026-03-26T10:29:37.351Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "25",
+    "object_repr": "Product object (25)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 40,
+  "fields": {
+    "action_time": "2026-03-26T10:36:25.603Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "26",
+    "object_repr": "Product object (26)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 41,
+  "fields": {
+    "action_time": "2026-03-26T10:49:13.347Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "27",
+    "object_repr": "Product object (27)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 42,
+  "fields": {
+    "action_time": "2026-03-26T10:51:48.376Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "28",
+    "object_repr": "Product object (28)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 43,
+  "fields": {
+    "action_time": "2026-03-26T11:09:24.414Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "29",
+    "object_repr": "Product object (29)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 44,
+  "fields": {
+    "action_time": "2026-03-26T11:11:15.023Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "29",
+    "object_repr": "Product object (29)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Cid\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 45,
+  "fields": {
+    "action_time": "2026-03-26T11:16:17.360Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "30",
+    "object_repr": "Product object (30)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 46,
+  "fields": {
+    "action_time": "2026-03-26T11:21:47.539Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "31",
+    "object_repr": "Product object (31)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 47,
+  "fields": {
+    "action_time": "2026-03-26T11:24:23.485Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "32",
+    "object_repr": "Product object (32)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 48,
+  "fields": {
+    "action_time": "2026-03-26T11:28:17.346Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "33",
+    "object_repr": "Product object (33)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 49,
+  "fields": {
+    "action_time": "2026-03-26T11:31:27.188Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "34",
+    "object_repr": "Product object (34)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 50,
+  "fields": {
+    "action_time": "2026-03-26T11:35:08.987Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "35",
+    "object_repr": "Product object (35)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 51,
+  "fields": {
+    "action_time": "2026-03-26T11:38:17.278Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "36",
+    "object_repr": "Product object (36)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 52,
+  "fields": {
+    "action_time": "2026-03-26T11:43:13.358Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "37",
+    "object_repr": "Product object (37)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 53,
+  "fields": {
+    "action_time": "2026-03-26T11:46:20.250Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "38",
+    "object_repr": "Product object (38)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 54,
+  "fields": {
+    "action_time": "2026-03-30T07:41:14.698Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "39",
+    "object_repr": "Product object (39)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 55,
+  "fields": {
+    "action_time": "2026-03-30T07:48:35.129Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "40",
+    "object_repr": "Product object (40)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 56,
+  "fields": {
+    "action_time": "2026-03-30T07:48:43.451Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "39",
+    "object_repr": "Product object (39)",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 57,
+  "fields": {
+    "action_time": "2026-03-30T07:52:41.605Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "41",
+    "object_repr": "Product object (41)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 58,
+  "fields": {
+    "action_time": "2026-03-30T07:54:32.469Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "42",
+    "object_repr": "Product object (42)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 59,
+  "fields": {
+    "action_time": "2026-03-30T07:57:22.035Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "43",
+    "object_repr": "Product object (43)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 60,
+  "fields": {
+    "action_time": "2026-03-30T07:57:43.875Z",
+    "user": 1,
+    "content_type": 1,
+    "object_id": "4",
+    "object_repr": "Category object (4)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 61,
+  "fields": {
+    "action_time": "2026-03-30T08:00:23.852Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "44",
+    "object_repr": "Product object (44)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 62,
+  "fields": {
+    "action_time": "2026-03-30T08:04:12.948Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "45",
+    "object_repr": "Product object (45)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 63,
+  "fields": {
+    "action_time": "2026-03-30T08:08:08.085Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "46",
+    "object_repr": "Product object (46)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 64,
+  "fields": {
+    "action_time": "2026-03-30T08:10:33.580Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "47",
+    "object_repr": "Product object (47)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 65,
+  "fields": {
+    "action_time": "2026-03-30T08:12:43.386Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "48",
+    "object_repr": "Product object (48)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 66,
+  "fields": {
+    "action_time": "2026-03-30T08:15:41.260Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "49",
+    "object_repr": "Product object (49)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 67,
+  "fields": {
+    "action_time": "2026-03-30T08:18:24.587Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "50",
+    "object_repr": "Product object (50)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 68,
+  "fields": {
+    "action_time": "2026-03-30T08:23:28.788Z",
+    "user": 1,
+    "content_type": 1,
+    "object_id": "5",
+    "object_repr": "Category object (5)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 69,
+  "fields": {
+    "action_time": "2026-03-30T08:34:33.980Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "51",
+    "object_repr": "Product object (51)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 70,
+  "fields": {
+    "action_time": "2026-03-30T11:31:51.542Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "51",
+    "object_repr": "Product object (51)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Quantity\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 71,
+  "fields": {
+    "action_time": "2026-03-31T09:11:34.860Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "51",
+    "object_repr": "Product object (51)",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 72,
+  "fields": {
+    "action_time": "2026-04-01T11:23:57.243Z",
+    "user": 1,
+    "content_type": 4,
+    "object_id": "2",
+    "object_repr": "User object (2)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 73,
+  "fields": {
+    "action_time": "2026-04-01T11:24:49.373Z",
+    "user": 1,
+    "content_type": 4,
+    "object_id": "3",
+    "object_repr": "User object (3)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 74,
+  "fields": {
+    "action_time": "2026-04-01T11:25:20.252Z",
+    "user": 1,
+    "content_type": 4,
+    "object_id": "4",
+    "object_repr": "User object (4)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 75,
+  "fields": {
+    "action_time": "2026-04-01T11:26:28.335Z",
+    "user": 1,
+    "content_type": 4,
+    "object_id": "5",
+    "object_repr": "User object (5)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 76,
+  "fields": {
+    "action_time": "2026-04-01T11:26:33.282Z",
+    "user": 1,
+    "content_type": 4,
+    "object_id": "1",
+    "object_repr": "User object (1)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"State\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 77,
+  "fields": {
+    "action_time": "2026-04-01T11:51:03.336Z",
+    "user": 1,
+    "content_type": 8,
+    "object_id": "1",
+    "object_repr": "Cupon object (1)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 78,
+  "fields": {
+    "action_time": "2026-04-01T12:07:11.687Z",
+    "user": 1,
+    "content_type": 8,
+    "object_id": "1",
+    "object_repr": "Cupon object (1)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Active\"]}}]"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 1,
+  "fields": {
+    "name": "Can add category",
+    "content_type": 1,
+    "codename": "add_category"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 2,
+  "fields": {
+    "name": "Can change category",
+    "content_type": 1,
+    "codename": "change_category"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 3,
+  "fields": {
+    "name": "Can delete category",
+    "content_type": 1,
+    "codename": "delete_category"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 4,
+  "fields": {
+    "name": "Can view category",
+    "content_type": 1,
+    "codename": "view_category"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 5,
+  "fields": {
+    "name": "Can add product",
+    "content_type": 2,
+    "codename": "add_product"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 6,
+  "fields": {
+    "name": "Can change product",
+    "content_type": 2,
+    "codename": "change_product"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 7,
+  "fields": {
+    "name": "Can delete product",
+    "content_type": 2,
+    "codename": "delete_product"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 8,
+  "fields": {
+    "name": "Can view product",
+    "content_type": 2,
+    "codename": "view_product"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 9,
+  "fields": {
+    "name": "Can add cart",
+    "content_type": 3,
+    "codename": "add_cart"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 10,
+  "fields": {
+    "name": "Can change cart",
+    "content_type": 3,
+    "codename": "change_cart"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 11,
+  "fields": {
+    "name": "Can delete cart",
+    "content_type": 3,
+    "codename": "delete_cart"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 12,
+  "fields": {
+    "name": "Can view cart",
+    "content_type": 3,
+    "codename": "view_cart"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 13,
+  "fields": {
+    "name": "Can add user",
+    "content_type": 4,
+    "codename": "add_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 14,
+  "fields": {
+    "name": "Can change user",
+    "content_type": 4,
+    "codename": "change_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 15,
+  "fields": {
+    "name": "Can delete user",
+    "content_type": 4,
+    "codename": "delete_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 16,
+  "fields": {
+    "name": "Can view user",
+    "content_type": 4,
+    "codename": "view_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 17,
+  "fields": {
+    "name": "Can add order",
+    "content_type": 5,
+    "codename": "add_order"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 18,
+  "fields": {
+    "name": "Can change order",
+    "content_type": 5,
+    "codename": "change_order"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 19,
+  "fields": {
+    "name": "Can delete order",
+    "content_type": 5,
+    "codename": "delete_order"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 20,
+  "fields": {
+    "name": "Can view order",
+    "content_type": 5,
+    "codename": "view_order"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 21,
+  "fields": {
+    "name": "Can add order items",
+    "content_type": 6,
+    "codename": "add_orderitems"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 22,
+  "fields": {
+    "name": "Can change order items",
+    "content_type": 6,
+    "codename": "change_orderitems"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 23,
+  "fields": {
+    "name": "Can delete order items",
+    "content_type": 6,
+    "codename": "delete_orderitems"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 24,
+  "fields": {
+    "name": "Can view order items",
+    "content_type": 6,
+    "codename": "view_orderitems"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 25,
+  "fields": {
+    "name": "Can add review",
+    "content_type": 7,
+    "codename": "add_review"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 26,
+  "fields": {
+    "name": "Can change review",
+    "content_type": 7,
+    "codename": "change_review"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 27,
+  "fields": {
+    "name": "Can delete review",
+    "content_type": 7,
+    "codename": "delete_review"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 28,
+  "fields": {
+    "name": "Can view review",
+    "content_type": 7,
+    "codename": "view_review"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 29,
+  "fields": {
+    "name": "Can add cupon",
+    "content_type": 8,
+    "codename": "add_cupon"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 30,
+  "fields": {
+    "name": "Can change cupon",
+    "content_type": 8,
+    "codename": "change_cupon"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 31,
+  "fields": {
+    "name": "Can delete cupon",
+    "content_type": 8,
+    "codename": "delete_cupon"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 32,
+  "fields": {
+    "name": "Can view cupon",
+    "content_type": 8,
+    "codename": "view_cupon"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 33,
+  "fields": {
+    "name": "Can add used cupon",
+    "content_type": 9,
+    "codename": "add_usedcupon"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 34,
+  "fields": {
+    "name": "Can change used cupon",
+    "content_type": 9,
+    "codename": "change_usedcupon"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 35,
+  "fields": {
+    "name": "Can delete used cupon",
+    "content_type": 9,
+    "codename": "delete_usedcupon"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 36,
+  "fields": {
+    "name": "Can view used cupon",
+    "content_type": 9,
+    "codename": "view_usedcupon"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 37,
+  "fields": {
+    "name": "Can add wishlist",
+    "content_type": 10,
+    "codename": "add_wishlist"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 38,
+  "fields": {
+    "name": "Can change wishlist",
+    "content_type": 10,
+    "codename": "change_wishlist"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 39,
+  "fields": {
+    "name": "Can delete wishlist",
+    "content_type": 10,
+    "codename": "delete_wishlist"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 40,
+  "fields": {
+    "name": "Can view wishlist",
+    "content_type": 10,
+    "codename": "view_wishlist"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 41,
+  "fields": {
+    "name": "Can add log entry",
+    "content_type": 11,
+    "codename": "add_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 42,
+  "fields": {
+    "name": "Can change log entry",
+    "content_type": 11,
+    "codename": "change_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 43,
+  "fields": {
+    "name": "Can delete log entry",
+    "content_type": 11,
+    "codename": "delete_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 44,
+  "fields": {
+    "name": "Can view log entry",
+    "content_type": 11,
+    "codename": "view_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 45,
+  "fields": {
+    "name": "Can add permission",
+    "content_type": 12,
+    "codename": "add_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 46,
+  "fields": {
+    "name": "Can change permission",
+    "content_type": 12,
+    "codename": "change_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 47,
+  "fields": {
+    "name": "Can delete permission",
+    "content_type": 12,
+    "codename": "delete_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 48,
+  "fields": {
+    "name": "Can view permission",
+    "content_type": 12,
+    "codename": "view_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 49,
+  "fields": {
+    "name": "Can add group",
+    "content_type": 13,
+    "codename": "add_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 50,
+  "fields": {
+    "name": "Can change group",
+    "content_type": 13,
+    "codename": "change_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 51,
+  "fields": {
+    "name": "Can delete group",
+    "content_type": 13,
+    "codename": "delete_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 52,
+  "fields": {
+    "name": "Can view group",
+    "content_type": 13,
+    "codename": "view_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 53,
+  "fields": {
+    "name": "Can add user",
+    "content_type": 14,
+    "codename": "add_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 54,
+  "fields": {
+    "name": "Can change user",
+    "content_type": 14,
+    "codename": "change_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 55,
+  "fields": {
+    "name": "Can delete user",
+    "content_type": 14,
+    "codename": "delete_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 56,
+  "fields": {
+    "name": "Can view user",
+    "content_type": 14,
+    "codename": "view_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 57,
+  "fields": {
+    "name": "Can add content type",
+    "content_type": 15,
+    "codename": "add_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 58,
+  "fields": {
+    "name": "Can change content type",
+    "content_type": 15,
+    "codename": "change_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 59,
+  "fields": {
+    "name": "Can delete content type",
+    "content_type": 15,
+    "codename": "delete_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 60,
+  "fields": {
+    "name": "Can view content type",
+    "content_type": 15,
+    "codename": "view_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 61,
+  "fields": {
+    "name": "Can add session",
+    "content_type": 16,
+    "codename": "add_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 62,
+  "fields": {
+    "name": "Can change session",
+    "content_type": 16,
+    "codename": "change_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 63,
+  "fields": {
+    "name": "Can delete session",
+    "content_type": 16,
+    "codename": "delete_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 64,
+  "fields": {
+    "name": "Can view session",
+    "content_type": 16,
+    "codename": "view_session"
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$IeEQ99oe8KvGtfGaZjpXNp$xsUI0Ql/0BheyuahA1C4wnuyJWpRmbDu+boRjlUniso=",
+    "last_login": "2026-03-25T10:14:46.560Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-01-06T11:32:10.449Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 1,
+  "fields": {
+    "app_label": "home",
+    "model": "category"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 2,
+  "fields": {
+    "app_label": "home",
+    "model": "product"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 3,
+  "fields": {
+    "app_label": "home",
+    "model": "cart"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 4,
+  "fields": {
+    "app_label": "home",
+    "model": "user"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 5,
+  "fields": {
+    "app_label": "home",
+    "model": "order"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 6,
+  "fields": {
+    "app_label": "home",
+    "model": "orderitems"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 7,
+  "fields": {
+    "app_label": "home",
+    "model": "review"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 8,
+  "fields": {
+    "app_label": "home",
+    "model": "cupon"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 9,
+  "fields": {
+    "app_label": "home",
+    "model": "usedcupon"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 10,
+  "fields": {
+    "app_label": "home",
+    "model": "wishlist"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 11,
+  "fields": {
+    "app_label": "admin",
+    "model": "logentry"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 12,
+  "fields": {
+    "app_label": "auth",
+    "model": "permission"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 13,
+  "fields": {
+    "app_label": "auth",
+    "model": "group"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 14,
+  "fields": {
+    "app_label": "auth",
+    "model": "user"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 15,
+  "fields": {
+    "app_label": "contenttypes",
+    "model": "contenttype"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 16,
+  "fields": {
+    "app_label": "sessions",
+    "model": "session"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "sln4h2nmzc374i2xpj0t5sqa6vjfni5f",
+  "fields": {
+    "session_data": ".eJxVjsEKwjAQRP8lZwkpaRrj0bvfEHY3u7YqCTTtSfx3E-hBWQaGmeGxbxVh3-a4V17jktRFDer0myHQk3Mv0gPyvWgqeVsX1H2ij7bqW0n8uh7bP8AMde5Yg1aacJyCeJ6SCIGVdg6GCTwBOwHE5oxjN3pviYLDYIwllnOD7v2_4fMF4Mc7Ng:1vljlt:JXsUcP8SfkDxockm3YZeJpnpCiX_rlDdFyZDyayAn38",
+    "expire_date": "2026-02-13T08:22:29.496Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "suosq7xb3yukr8w8qlw6r8tg1534is8z",
+  "fields": {
+    "session_data": "eyJ1aWQiOjF9:1w8ayM:BHEQQJnF9r_i1i-4CX73dvmQTKfxhhGvaE1cvIOLl8E",
+    "expire_date": "2026-04-17T09:37:50.984Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "vhcjmix1d8zri5fdn1ghp86e6kajm9gq",
+  "fields": {
+    "session_data": ".eJxVjMEKwzAMQ_8l5xFSUjfLjrvvG4Lt2Eu30ULbnMb-fQ30UoRAPAl9TR2zucHFJKxbSXWVJTViOnNihPyWqRX5hdNztjxP2zKSbRN7tKt9zFk-92N7Oii4lnbryOtu6oeoQYasyuh1F2A3YGAUUCTakwOBPgTPHIGic55Fr-b3B4hZOzo:1w8Ewi:EqjGIzdnR6vtRHcMm2I5KyOmbitqbiSy1eqojbVJBJo",
+    "expire_date": "2026-04-16T10:06:40.007Z"
+  }
+}
+]

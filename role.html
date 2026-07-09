@@ -1,0 +1,261 @@
+{% comment %} <form id="loginForm">
+    <input type="text" id="username" placeholder="Enter Username" required><br><br>
+    
+    <input type="password" id="password" placeholder="Enter Password" required><br><br>
+    
+    <select id="role" required>
+        <option value="">Select Role</option>
+        <option value="admin">Admin</option>
+        <option value="user">User</option>
+    </select><br><br>
+    
+    <button type="submit">Login</button>
+</form>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let role = document.getElementById("role").value;
+
+   
+
+    if (role === "admin") {
+        window.location.href = "/admindash";
+    } else if (role === "user") {
+        fetch("/login_api", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.access_token) {
+            // store token in browser
+            localStorage.setItem("access_token", data.access_token);
+            localStorage.setItem("refresh_token", data.refresh_token);
+
+            alert("Login successful!");
+
+            // redirect to homepage/dashboard
+            window.location.href = "/index";
+        } else {
+            alert(data.error || "Login failed");
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error);
+    });
+
+    } else {
+        alert("Please select role");
+        return;
+    }
+
+
+    
+    });
+</script> {% endcomment %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #4A90E2, #6A11CB);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-container {
+        background: white;
+        padding: 40px;
+        width: 350px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    .login-container h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .login-container input,
+    .login-container select {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .login-container input:focus,
+    .login-container select:focus {
+        border-color: #6A11CB;
+        outline: none;
+        box-shadow: 0 0 5px rgba(106,17,203,0.3);
+    }
+
+    .login-container button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 8px;
+        background: #6A11CB;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .login-container button:hover {
+        background: #4A90E2;
+    }
+
+    .error {
+        color: red;
+        font-size: 13px;
+        margin-top: 10px;
+    }
+
+    .register-link {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+.register-link a {
+    color: #6A11CB;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>Login</h2>
+
+    <form id="loginForm">
+        <input type="text" id="username" placeholder="Enter Username" required>
+        <input type="password" id="password" placeholder="Enter Password" required>
+
+        <select id="role" required>
+            <option value="">Select Role</option>
+            <option value="admin">Admin</option>
+            <option value="user">User</option>
+        </select>
+
+        <button type="submit">Login</button>
+
+
+        <div class="register-link">
+            If new user? <a href="/register">Register</a>
+        </div>
+
+
+        <div class="error" id="errorMsg"></div>
+    </form>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let role = document.getElementById("role").value;
+    let errorMsg = document.getElementById("errorMsg");
+
+    errorMsg.innerText = "";
+
+    if (!role) {
+        errorMsg.innerText = "Please select role";
+        return;
+    }
+
+    if (role === "admin") {
+        
+        fetch("/admin_login_api", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.admin_access_token) {
+            localStorage.setItem("admin_access_token", data.admin_access_token);
+            localStorage.setItem("admin_refresh_token", data.admin_refresh_token);
+
+            alert("Admin login successful!");
+            window.location.href = "/admindash";
+        } else {
+            errorMsg.innerText = data.error;
+        }
+    })
+    .catch(() => {
+        errorMsg.innerText = "Something went wrong";
+    });
+    } 
+    else if (role === "user") {
+        fetch("/login_api", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.access_token) {
+                localStorage.setItem("access_token", data.access_token);
+                localStorage.setItem("refresh_token", data.refresh_token);
+
+                alert("Login successful!");
+                window.location.href = "/index";
+            } else {
+                errorMsg.innerText = data.error || "Login failed";
+            }
+        })
+        .catch(error => {
+            errorMsg.innerText = "Something went wrong";
+            console.error(error);
+        });
+    }
+});
+</script>
+
+</body>
+</html>

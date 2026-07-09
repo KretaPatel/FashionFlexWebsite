@@ -1,0 +1,58 @@
+<form id="loginForm">
+    <center>
+        <h1 class="h3 mb-3 fw-normal">Please sign in</h1>
+
+    <div class="form-floating">
+        <label>User name:</label>
+        <input type="text" class="form-control" id="username" placeholder="Enter username">
+    </div>
+
+    <div class="form-floating">
+        <label>Password</label>
+        <input type="password" class="form-control" id="password" placeholder="Password">
+    </div>
+
+    <br>
+    <button class="btn btn-primary w-100 py-2" type="submit">Sign in</button>
+</center>
+
+
+</form>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault(); // prevent normal form submit
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    fetch("/login_api", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.access_token) {
+            // store token in browser
+            localStorage.setItem("access_token", data.access_token);
+            localStorage.setItem("refresh_token", data.refresh_token);
+
+            alert("Login successful!");
+
+            // redirect to homepage/dashboard
+            window.location.href = "/index";
+        } else {
+            alert(data.error || "Login failed");
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error);
+    });
+});
+</script>

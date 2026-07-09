@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f5f5f5; }
+    .reg-card {
+      max-width: 560px; margin: 3rem auto;
+      background: #fff; border-radius: 12px;
+      border: 1px solid #e0e0e0; padding: 2rem 2.25rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .reg-title { font-size: 22px; font-weight: 500; margin-bottom: 1.5rem; }
+    .form-label { font-size: 13px; color: #555; margin-bottom: 4px; }
+    .err-msg { font-size: 12px; color: #dc3545; display: none; margin-top: 3px; }
+    .err-msg.show { display: block; }
+    input.invalid, select.invalid { border-color: #dc3545 !important; }
+    .pw-strength-bar {
+      height: 3px; border-radius: 2px; margin-top: 5px;
+      background: #e0e0e0; transition: all 0.3s;
+    }
+    .strength-label { font-size: 11px; color: #888; margin-top: 3px; }
+    .check-label { font-size: 13px; color: #555; }
+    .success-msg { display: none; text-align: center; padding: 2.5rem 1rem; }
+    .success-icon { font-size: 48px; color: #198754; margin-bottom: 12px; }
+
+    /* ── Terms Modal ─────────────────────────────── */
+    .tnc-backdrop {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 1050;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .tnc-backdrop.open { display: flex; }
+
+    .tnc-modal {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+      overflow: hidden;
+      animation: slideUp 0.22s ease;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .tnc-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid #e8e8e8;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .tnc-header h5 {
+      font-size: 16px; font-weight: 600; margin: 0; color: #1a1a1a;
+    }
+    .tnc-header .last-updated {
+      font-size: 11px; color: #aaa; margin-top: 2px;
+    }
+    .tnc-close {
+      background: none; border: none; cursor: pointer;
+      color: #999; font-size: 20px; line-height: 1;
+      padding: 4px; border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tnc-close:hover { background: #f0f0f0; color: #333; }
+
+    .tnc-body {
+      overflow-y: auto;
+      padding: 1.25rem 1.5rem;
+      flex: 1;
+      scroll-behavior: smooth;
+    }
+    .tnc-body::-webkit-scrollbar { width: 5px; }
+    .tnc-body::-webkit-scrollbar-track { background: #f5f5f5; }
+    .tnc-body::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+
+    .tnc-section { margin-bottom: 1.4rem; }
+    .tnc-section h6 {
+      font-size: 13px; font-weight: 600;
+      color: #0d6efd; margin-bottom: 6px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .tnc-section h6 .num {
+      background: #0d6efd; color: #fff;
+      font-size: 10px; font-weight: 700;
+      border-radius: 50%; width: 18px; height: 18px;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .tnc-section p {
+      font-size: 13px; color: #555; line-height: 1.7; margin: 0;
+    }
+    .tnc-section ul {
+      font-size: 13px; color: #555; line-height: 1.8;
+      padding-left: 1.1rem; margin: 6px 0 0 0;
+    }
+
+    .tnc-divider {
+      border: none; border-top: 1px solid #f0f0f0; margin: 1rem 0;
+    }
+
+    .tnc-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #e8e8e8;
+      display: flex; gap: 10px; justify-content: flex-end;
+      background: #fafafa;
+    }
+
+    /* scroll-progress bar */
+    .tnc-progress {
+      height: 3px; background: #e0e0e0;
+    }
+    .tnc-progress-bar {
+      height: 100%; background: #0d6efd;
+      width: 0%; transition: width 0.1s;
+      border-radius: 0 2px 2px 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Registration Card ─────────────────────────────────── -->
+<div class="reg-card">
+  <p class="reg-title">Create your account</p>
+
+  <div id="regForm">
+    <div class="row g-3">
+
+      <!-- Name -->
+      <div class="col-md-6">
+        <label class="form-label">Full name</label>
+        <input type="text" class="form-control" id="name" placeholder="Raj Patel">
+        <div class="err-msg" id="nameErr">Enter your full name (min 2 characters)</div>
+      </div>
+
+      <!-- Username -->
+      <div class="col-md-6">
+        <label class="form-label">Username</label>
+        <input type="text" class="form-control" id="username" placeholder="rajpatel99">
+        <div class="err-msg" id="usernameErr">Min 3 chars, letters/numbers/underscore only</div>
+      </div>
+
+      <!-- Email -->
+      <div class="col-12">
+        <label class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" placeholder="raj@example.com">
+        <div class="err-msg" id="emailErr">Enter a valid email address</div>
+      </div>
+
+      <!-- Password -->
+      <div class="col-md-6">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" placeholder="••••••••">
+        <div class="pw-strength-bar" id="pwBar"></div>
+        <div class="strength-label" id="pwLabel"></div>
+        <div class="err-msg" id="passwordErr">Minimum 8 characters required</div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="col-md-6">
+        <label class="form-label">Confirm password</label>
+        <input type="password" class="form-control" id="confirm" placeholder="••••••••">
+        <div class="err-msg" id="confirmErr">Passwords do not match</div>
+      </div>
+
+      <!-- Phone -->
+      <div class="col-md-6">
+        <label class="form-label">Phone number</label>
+        <input type="tel" class="form-control" id="phone" placeholder="9876543210" maxlength="10">
+        <div class="err-msg" id="phoneErr">Enter a valid 10-digit mobile number</div>
+      </div>
+
+      <!-- City -->
+      <div class="col-md-6">
+        <label class="form-label">City</label>
+        <input type="text" class="form-control" id="city" placeholder="Surat">
+        <div class="err-msg" id="cityErr">Enter your city</div>
+      </div>
+
+      <!-- State -->
+      <div class="col-12">
+        <label class="form-label">State</label>
+        <select class="form-select" id="state">
+          <option value="" disabled selected>Select state</option>
+          <option value="gujarat">Gujarat</option>
+          <option value="rajasthan">Rajasthan</option>
+          <option value="maharashtra">Maharashtra</option>
+        </select>
+        <div class="err-msg" id="stateErr">Please select your state</div>
+      </div>
+
+      <!-- Terms -->
+      <div class="col-12">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="terms">
+          <label class="form-check-label check-label" for="terms">
+            I agree to the
+            <a href="#" id="openTnc" style="font-size:13px; text-decoration:underline;">
+              Terms and Conditions
+            </a>
+          </label>
+        </div>
+        <div class="err-msg" id="termsErr">You must accept the terms and conditions</div>
+      </div>
+
+      <!-- Submit -->
+      <div class="col-12 mt-2">
+        <button class="btn btn-primary w-100" onclick="handleSubmit()">Create account</button>
+      </div>
+
+      <div class="col-12 text-center">
+        <span style="font-size:13px;color:#888;">Already have an account?
+          <a href="/" style="font-size:13px;">Sign in</a>
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Success Message -->
+  <div class="success-msg" id="successMsg">
+    <div class="success-icon">&#10003;</div>
+    <h5 class="fw-500">Account created successfully!</h5>
+    <p class="text-muted" style="font-size:14px;">Redirecting to login page...</p>
+  </div>
+</div>
+
+
+<!-- ── Terms & Conditions Modal ──────────────────────────── -->
+<div class="tnc-backdrop" id="tncBackdrop">
+  <div class="tnc-modal" role="dialog" aria-modal="true" aria-labelledby="tncTitle">
+
+    <div class="tnc-header">
+      <div>
+        <h5 id="tncTitle">Terms &amp; Conditions</h5>
+        <div class="last-updated">Last updated: April 2025</div>
+      </div>
+      <button class="tnc-close" onclick="closeTnc()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="tnc-progress">
+      <div class="tnc-progress-bar" id="tncProgressBar"></div>
+    </div>
+
+    <div class="tnc-body" id="tncBody">
+
+      <p style="font-size:13px;color:#666;margin-bottom:1.2rem;line-height:1.7;">
+        Please read these Terms and Conditions carefully before creating an account.
+        By registering, you confirm that you have read, understood, and agreed to be
+        bound by all of the following terms.
+      </p>
+
+      <div class="tnc-section">
+        <h6><span class="num">1</span> Acceptance of Terms</h6>
+        <p>By accessing or using this platform, you agree to be bound by these Terms and
+        Conditions and all applicable laws and regulations. If you do not agree with any
+        part of these terms, you may not register or use this service.</p>
+      </div>
+      <hr class="tnc-divider">
+
+      <div class="tnc-section">
+        <h6><span class="num">2</span> Account Registration</h6>
+        <p>You must provide accurate, current, and complete information during the
+        registration process. You are solely responsible for:</p>
+        <ul>
+          <li>Maintaining the confidentiality of your account credentials.</li>
+          <li>All activities that occur under your account.</li>
+          <li>Notifying us immediately of any unauthorised use of your account.</li>
+        </ul>
+      </div>
+      <hr class="tnc-divider">
+
+      <div class="tnc-section">
+        <h6><span class="num">3</span> Privacy &amp; Data Collection</h6>
+        <p>We collect personal information such as your name, email address, phone number,
+        and location to provide and improve our services. Your data will never be sold
+        to third parties. We may share data with service providers who assist us in
+        operating our platform, subject to strict confidentiality agreements. Please
+        review our Privacy Policy for full details.</p>
+      </div>
+      <hr class="tnc-divider">
+
+      <div class="tnc-section">
+        <h6><span class="num">4</span> Acceptable Use</h6>
+        <p>You agree not to use this platform to:</p>
+        <ul>
+          <li>Post, transmit, or share any unlawful, harmful, or offensive content.</li>
+          <li>Impersonate any person or entity, or misrepresent your affiliation.</li>
+          <li>Attempt to gain unauthorised access to any part of the platform.</li>
+          <li>Engage in any activity that disrupts or interferes with our services.</li>
+          <li>Violate any applicable local, state, national, or international law.</li>
+        </ul>
+      </div>
+      <hr class="tnc-divider">
+
+      <div class="tnc-section">
+        <h6><span class="num">5</span> Intellectual Property</h6>
+        <p>All content, trademarks, logos, and software on this platform are the
+        exclusive property of the company or its licensors. You may not copy, reproduce,
+        distribute, or create derivative works without prior written permission.</p>
+      </div>
+      <hr class="tnc-divider">
+
+      <div class="tnc-section">
+        <h6><span class="num">6</span> Account Termination</h6>
+        <p>We reserve the right to suspend or permanently terminate your account, at our
+        sole discretion, without notice if you violate these Terms or engage in conduct
+        we deem harmful to other users or the platform. You may also delete your account
+        at any time by contacting our support team.</p>
+      </div>
+      <hr class="tnc-divider">
+
+      <div class="tnc-section">
+        <h6><span class="num">7</span> Limitation of Liability</h6>
+        <p>To the maximum extent permitted by law, we are not liable for any indirect,
+        incidental, special, or consequential damages arising from your use of, or
+        inability to use, this platform. Our total liability shall not exceed the amount
+        paid by you, if any, for accessing the service in the twelve months preceding
+        the claim.</p>
+      </div>
+      <hr class="tnc-divider">
+
+      <div class="tnc-section">
+        <h6><span class="num">8</span> Governing Law</h6>
+        <p>These Terms shall be governed by and construed in accordance with the laws of
+        India. Any disputes arising under these Terms shall be subject to the exclusive
+        jurisdiction of the courts located in Surat, Gujarat.</p>
+      </div>
+      <hr class="tnc-divider">
+
+      <div class="tnc-section">
+        <h6><span class="num">9</span> Changes to Terms</h6>
+        <p>We may update these Terms at any time. Continued use of the platform after
+        changes are posted constitutes your acceptance of the new Terms. We will notify
+        registered users via email for material changes.</p>
+      </div>
+      <hr class="tnc-divider">
+
+      <div class="tnc-section">
+        <h6><span class="num">10</span> Contact Us</h6>
+        <p>If you have any questions about these Terms, please contact us at
+        <a href="mailto:support@example.com">support@example.com</a>.</p>
+      </div>
+
+    </div>
+
+    <div class="tnc-footer">
+      <button class="btn btn-outline-secondary btn-sm" onclick="closeTnc()">Decline</button>
+      <button class="btn btn-primary btn-sm" onclick="acceptTnc()">I Accept</button>
+    </div>
+
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ── Terms modal open/close ────────────────────────────────────
+  document.getElementById('openTnc').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('tncBackdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // reset scroll + progress
+    const body = document.getElementById('tncBody');
+    body.scrollTop = 0;
+    document.getElementById('tncProgressBar').style.width = '0%';
+  });
+
+  // Close when clicking the backdrop (outside modal)
+  document.getElementById('tncBackdrop').addEventListener('click', function(e) {
+    if (e.target === this) closeTnc();
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeTnc();
+  });
+
+  function closeTnc() {
+    document.getElementById('tncBackdrop').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function acceptTnc() {
+    document.getElementById('terms').checked = true;
+    validate('terms');
+    closeTnc();
+  }
+
+  // Scroll progress bar
+  document.getElementById('tncBody').addEventListener('scroll', function() {
+    const el   = this;
+    const pct  = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100;
+    document.getElementById('tncProgressBar').style.width = Math.min(pct, 100) + '%';
+  });
+
+
+  // ── Validation rules ──────────────────────────────────────────
+  const rules = {
+    name:     v => v.trim().length >= 2,
+    username: v => /^[a-zA-Z0-9_]{3,}$/.test(v.trim()),
+    email:    v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+    password: v => v.length >= 8,
+    confirm:  v => v === document.getElementById('password').value,
+    phone:    v => /^[6-9]\d{9}$/.test(v.trim()),
+    city:     v => v.trim().length >= 2,
+    state:    v => v !== '',
+  };
+
+  function validate(id) {
+    const el    = document.getElementById(id);
+    const errEl = document.getElementById(id + 'Err');
+    const ok    = id === 'terms' ? el.checked : rules[id](el.value);
+    el.classList.toggle('invalid', !ok);
+    if (errEl) errEl.classList.toggle('show', !ok);
+    return ok;
+  }
+
+  ['name', 'username', 'email', 'password', 'confirm', 'phone', 'city', 'state'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => {
+      validate(id);
+      if (id === 'password') updateStrength(el.value);
+      if (id === 'password' && document.getElementById('confirm').value)
+        validate('confirm');
+    });
+    el.addEventListener('blur', () => validate(id));
+  });
+
+  // ── Password strength indicator ───────────────────────────────
+  function updateStrength(pw) {
+    const bar   = document.getElementById('pwBar');
+    const label = document.getElementById('pwLabel');
+    let score   = 0;
+    if (pw.length >= 8)          score++;
+    if (/[A-Z]/.test(pw))        score++;
+    if (/[0-9]/.test(pw))        score++;
+    if (/[^a-zA-Z0-9]/.test(pw)) score++;
+
+    const colors = ['#e0e0e0', '#dc3545', '#ffc107', '#0d6efd', '#198754'];
+    const labels = ['',        'Weak',    'Fair',    'Good',    'Strong'];
+
+    bar.style.width      = (score * 25) + '%';
+    bar.style.background = colors[score];
+    label.textContent    = pw.length ? labels[score] : '';
+    label.style.color    = colors[score];
+  }
+
+  // ── Submit handler ────────────────────────────────────────────
+  function handleSubmit() {
+    const fields  = ['name', 'username', 'email', 'password', 'confirm', 'phone', 'city', 'state'];
+    const allOk   = fields.map(validate).every(Boolean);
+    const termsOk = validate('terms');
+
+    if (!allOk || !termsOk) return;
+
+    const payload = {
+      name:     document.getElementById('name').value.trim(),
+      username: document.getElementById('username').value.trim(),
+      email:    document.getElementById('email').value.trim(),
+      password: document.getElementById('password').value,
+      phone:    document.getElementById('phone').value.trim(),
+      city:     document.getElementById('city').value.trim(),
+      state:    document.getElementById('state').value,
+    };
+
+    fetch('/userregister', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', "X-CSRFToken": "{{ csrf_token }}" },
+      body:    JSON.stringify(payload)
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.success || data.message) {
+        document.getElementById('regForm').style.display    = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+        setTimeout(() => window.location.href = '/', 2000);
+      } else {
+        alert(data.error || 'Registration failed. Please try again.');
+      }
+    })
+    .catch(() => {
+      alert('Something went wrong. Please try again.');
+    });
+  }
+</script>
+
+</body>
+</html>
